@@ -311,6 +311,9 @@ table.mh .mrole{display:none}
 .xm .ap{background:#4a7bb7}
 .xm .pe{background:#f2c46d}
 .xm .click{cursor:pointer}
+.xm .xm-x{color:var(--muted);cursor:pointer;font-size:10px;margin-left:4px;opacity:0}
+.xm tr:hover .xm-x{opacity:1}
+.xm .xm-x:hover{color:var(--bad)}
 .xm .click:hover{outline:2px solid var(--accent);outline-offset:-2px}
 .xm .dl{color:var(--muted);font-size:10px;font-weight:500}
 .xm .dn{font-weight:700;font-size:12px;padding-bottom:4px}
@@ -408,6 +411,7 @@ function hydrate(d){
   const b = blank();
   const x = Object.assign(b, d, {settings:Object.assign(b.settings, d.settings||{}), rotation:Object.assign(blank().rotation, d.rotation||{})});
   x.members = toArr(x.members).map(m=>Object.assign({}, m, {fixed: m.fixed ? Object.assign({}, m.fixed, {days: toArr(m.fixed.days)}) : null}));
+  x.settings.xmasHidden = toArr(x.settings.xmasHidden);
   x.oncall = toArr(x.oncall); x.vacations = toArr(x.vacations); x.holidays = toArr(x.holidays); x.notices = toArr(x.notices); x.delegates = toArr(x.delegates);
   const R = x.rotation;
   R.order = toArr(R.order); R.breaks = toArr(R.breaks); R.overrides = R.overrides || {};
@@ -1345,7 +1349,8 @@ function xmas(){
   const Y = xmasYear(), a = `${Y}-12-01`, b = `${Y+1}-01-15`, t = todayS();
   const days = []; eachDay(a, b, (s,d)=>days.push({s, d, we:dow(d)>=5, hol:(h=>h&&!h.off?h:null)(holidayOn(s))}));
   const grp = ui.xmGroup || '';
-  const mem = GROUPS.flatMap(g=>S.members.filter(m=>(m.group||'Colaboración')===g)).filter(m=>!grp || (m.group||'Colaboración')===grp);
+  const hidden = S.settings.xmasHidden || [];
+  const mem = GROUPS.flatMap(g=>S.members.filter(m=>(m.group||'Colaboración')===g)).filter(m=>(!grp || (m.group||'Colaboración')===grp) && !hidden.includes(m.id));
   const ids = new Set(mem.map(m=>m.id));
   // Ausencias aprobadas/pendientes (sin «Horas extras a cambiar») + solicitudes de usuarios aún sin aprobar
   const vacs = S.vacations.filter(v=>!isHX(v) && ['Aprobada','Pendiente'].includes(v.status) && ids.has(v.memberId) && v.end>=a && v.start<=b);
@@ -1365,7 +1370,7 @@ function xmas(){
       const tip = `${esc(m.name)} · ${DAYS[dow(x.d)]} ${x.d.getDate()} ${MONTHS[x.d.getMonth()].slice(0,3)}${v?` · ${esc(v.type)} (${v.status}) ${nice(v.start)} – ${nice(v.end)}${v.notes?' · '+esc(v.notes):''}`:x.hol?' · '+esc(x.hol.name||'Festivo'):''}`;
       const act = isEditor ? (v && v.id ? `onclick="vacForm('${v.id}')"` : !v ? `onclick="vacForm(null,{memberId:'${m.id}',start:'${x.s}',end:'${x.s}'})"` : '') : '';
       return `<td><div class="c ${cls} ${act?'click':''}" title="${tip}" ${act}></div></td>`; }).join('');
-    return `<tr><td class="nm"><span class="dot" style="background:${mColor(m.id)}"></span>${esc(m.name)}</td><td class="gp">${esc(m.group||'')}</td>${cells}<td class="tot">${tot||''}</td></tr>`;
+    return `<tr><td class="nm"><span class="dot" style="background:${mColor(m.id)}"></span>${esc(m.name)}${isEditor?` <span class="xm-x" title="Quitar del tablero" onclick="xmasHide('${m.id}',true)">✕</span>`:''}</td><td class="gp">${esc(m.group||'')}</td>${cells}<td class="tot">${tot||''}</td></tr>`;
   }).join('');
   // Totales por día
   const max = S.settings.maxOff || 2, n = mem.length;
@@ -1400,8 +1405,10 @@ function xmas(){
     <div class="xm-leg" style="margin-bottom:12px"><span><i style="background:#4a7bb7"></i>Aprobada</span><span><i style="background:#f2c46d"></i>Pendiente</span><span><i style="background:#f1f3f6"></i>Fin de semana</span><span><i style="background:#fde3e3"></i>Festivo</span>
       <span style="margin-left:auto">Días hábiles con <span class="lvl-w" style="padding:0 5px">${max}</span> ausentes = en el máximo · <span class="lvl-b" style="padding:0 5px">${max+1}+</span> = por encima${isEditor?' · Clic en una casilla para registrar o editar':''}</span></div>
     <div class="xm-wrap"><table class="xm">${head}${rows}${foot}</table></div>
+    ${isEditor && hidden.length?`<div class="muted" style="font-size:12px;margin-top:10px">Fuera del tablero: ${hidden.filter(id=>member(id)).map(id=>`<span class="pill" style="margin-right:6px">${esc(mName(id))} <span class="lnk" title="Volver a mostrar" onclick="xmasHide('${id}',false)">↩</span></span>`).join('')}</div>`:''}
   </div>`;
 }
+function xmasHide(id, hide){ if(!isEditor) return; const h=new Set(S.settings.xmasHidden||[]); hide?h.add(id):h.delete(id); S.settings.xmasHidden=[...h]; save(); render(); toast(hide?'Quitado del tablero':'De vuelta en el tablero'); }
 
 /* ================== Vista: Calendario ================== */
 function dayData(s){
