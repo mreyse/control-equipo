@@ -1398,12 +1398,12 @@ function xmas(){
   const max = S.settings.maxOff || 2, n = mem.length;
   const cnt = (s, f) => mem.filter(m=>f(m) && all.some(v=>v.memberId===m.id && v.status==='Aprobada' && inRange(s,v.start,v.end))).length;
   const bg = x => x.hol ? 'background:#cde7d3' : x.we ? 'background:#f6f7f9' : '';
-  const line = (label, fn, bold, lvl) => `<tr><td class="nm ft ${bold?'b':''}" style="${bold?'':'padding-left:12px'}">${label}</td><td></td>${days.map(x=>{ const k=fn(x.s); const c = lvl && k && !x.we && !x.hol ? (k>max?'lvl-b':k===max?'lvl-w':'') : '';
+  const line = (label, fn, bold, lvl) => `<tr><td class="nm ft ${bold?'b':''}" style="${bold?'':'padding-left:12px'}">${label}</td><td></td>${days.map(x=>{ const k=x.hol?0:fn(x.s); const c = lvl && k && !x.we && !x.hol ? (k>max?'lvl-b':k===max?'lvl-w':'') : '';
       return `<td class="ft ${W(x)} ${bold?'b':''}" style="${bg(x)}"><span class="${c}" style="display:inline-block;min-width:18px">${k||''}</span></td>`; }).join('')}<td></td></tr>`;
   const gRows = grp ? '' : GROUPS.filter(g=>mem.some(m=>(m.group||'Colaboración')===g)).map(g=>line(esc(g), s=>cnt(s, m=>(m.group||'Colaboración')===g))).join('');
   const foot = `<tr class="sep"><td colspan="${days.length+3}"></td></tr>
     ${line('Ausentes', s=>cnt(s,()=>true), true, true)}${gRows}
-    <tr><td class="nm ft">Disponibles</td><td></td>${days.map(x=>`<td class="ft ${W(x)}" style="${bg(x)}">${n - cnt(x.s,()=>true)}</td>`).join('')}<td></td></tr>`;
+    <tr><td class="nm ft">Disponibles</td><td></td>${days.map(x=>`<td class="ft ${W(x)}" style="${bg(x)}">${x.hol?'':n - cnt(x.s,()=>true)}</td>`).join('')}<td></td></tr>`;
   // Resumen del periodo
   const wd = days.filter(x=>!x.we && !x.hol);
   const peak = wd.reduce((p,x)=>{ const k=cnt(x.s,()=>true); return k>p.k?{k,s:x.s}:p; }, {k:0,s:null});
