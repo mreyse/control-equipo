@@ -307,9 +307,8 @@ table.mh .mrole{display:none}
 .xm .gp{text-align:left;padding-right:10px;color:var(--muted);font-size:11px}
 .xm .c{width:22px;height:20px;border-radius:3px}
 .xm .we{background:#f1f3f6}
-.xm .hol{background:#fde3e3}
-.xm .ap{background:#4a7bb7}
-.xm .pe{background:#f2c46d}
+.xm .hol{background:#cde7d3}
+.xm .ap{background:#f8caca}
 .xm .click{cursor:pointer}
 .xm .xm-x{color:var(--muted);cursor:pointer;font-size:10px;margin-left:4px;opacity:0}
 .xm tr:hover .xm-x{opacity:1}
@@ -317,7 +316,7 @@ table.mh .mrole{display:none}
 .xm .click:hover{outline:2px solid var(--accent);outline-offset:-2px}
 .xm .dl{color:var(--muted);font-size:10px;font-weight:500}
 .xm .dn{font-weight:700;font-size:12px;padding-bottom:4px}
-.xm .hd{color:var(--bad)}
+.xm .hd{color:#1e7b45}
 .xm .mo{text-align:left;font-weight:700;font-size:11px}
 .xm tr.sep td{border-top:1px solid var(--line);height:6px}
 .xm .ft{font-size:12px;color:var(--muted)}
@@ -1352,11 +1351,9 @@ function xmas(){
   const hidden = S.settings.xmasHidden || [];
   const mem = GROUPS.flatMap(g=>S.members.filter(m=>(m.group||'Colaboración')===g)).filter(m=>(!grp || (m.group||'Colaboración')===grp) && !hidden.includes(m.id));
   const ids = new Set(mem.map(m=>m.id));
-  // Ausencias aprobadas/pendientes (sin «Horas extras a cambiar») + solicitudes de usuarios aún sin aprobar
-  const vacs = S.vacations.filter(v=>!isHX(v) && ['Aprobada','Pendiente'].includes(v.status) && ids.has(v.memberId) && v.end>=a && v.start<=b);
-  const reqs = (typeof reqList==='function'?reqList():[]).filter(r=>r.kind==='vac' && r.type!==HX && ['Pendiente','Por aprobar'].includes(r.status) && ids.has(r.memberId) && r.end>=a && r.start<=b)
-    .map(r=>({id:null, reqId:r.id, memberId:r.memberId, type:r.type||'Vacaciones', start:r.start, end:r.end, status:'Pendiente', notes:r.notes||''}));
-  const all = [...vacs, ...reqs];
+  // Solo ausencias aprobadas (sin «Horas extras a cambiar»); las pendientes no se muestran
+  const vacs = S.vacations.filter(v=>!isHX(v) && v.status==='Aprobada' && ids.has(v.memberId) && v.end>=a && v.start<=b);
+  const all = [...vacs];
   const cellOf = (mid, s) => { const hit = all.filter(v=>v.memberId===mid && inRange(s, v.start, v.end));
     return hit.find(v=>v.status==='Aprobada') || hit[0] || null; };
   const head = `<tr><th></th><th></th>${days.map(x=>`<th class="mo">${x.d.getDate()===1?MONTHS[x.d.getMonth()].slice(0,3).toUpperCase():''}</th>`).join('')}<th></th></tr>
@@ -1375,19 +1372,17 @@ function xmas(){
   // Totales por día
   const max = S.settings.maxOff || 2, n = mem.length;
   const cnt = (s, f) => mem.filter(m=>f(m) && all.some(v=>v.memberId===m.id && v.status==='Aprobada' && inRange(s,v.start,v.end))).length;
-  const pend = s => mem.filter(m=>!all.some(v=>v.memberId===m.id && v.status==='Aprobada' && inRange(s,v.start,v.end)) && all.some(v=>v.memberId===m.id && v.status==='Pendiente' && inRange(s,v.start,v.end))).length;
-  const bg = x => x.hol ? 'background:#fde3e3' : x.we ? 'background:#f6f7f9' : '';
+  const bg = x => x.hol ? 'background:#cde7d3' : x.we ? 'background:#f6f7f9' : '';
   const line = (label, fn, bold, lvl) => `<tr><td class="nm ft ${bold?'b':''}" style="${bold?'':'padding-left:12px'}">${label}</td><td></td>${days.map(x=>{ const k=fn(x.s); const c = lvl && k && !x.we && !x.hol ? (k>max?'lvl-b':k===max?'lvl-w':'') : '';
       return `<td class="ft ${bold?'b':''}" style="${bg(x)}"><span class="${c}" style="display:inline-block;min-width:18px">${k||''}</span></td>`; }).join('')}<td></td></tr>`;
   const gRows = grp ? '' : GROUPS.filter(g=>mem.some(m=>(m.group||'Colaboración')===g)).map(g=>line(esc(g), s=>cnt(s, m=>(m.group||'Colaboración')===g))).join('');
   const foot = `<tr class="sep"><td colspan="${days.length+3}"></td></tr>
-    ${line('Ausentes', s=>cnt(s,()=>true), true, true)}${gRows}${line('Pendientes', pend)}
+    ${line('Ausentes', s=>cnt(s,()=>true), true, true)}${gRows}
     <tr><td class="nm ft">Disponibles</td><td></td>${days.map(x=>`<td class="ft" style="${bg(x)}">${n - cnt(x.s,()=>true)}</td>`).join('')}<td></td></tr>`;
   // Resumen del periodo
   const wd = days.filter(x=>!x.we && !x.hol);
   const peak = wd.reduce((p,x)=>{ const k=cnt(x.s,()=>true); return k>p.k?{k,s:x.s}:p; }, {k:0,s:null});
   const over = wd.filter(x=>cnt(x.s,()=>true)>max).length;
-  const nPend = all.filter(v=>v.status==='Pendiente').length;
   return `
   <div class="head"><h2>🎄 Vacaciones decembrinas</h2><div class="toolbar">
     <select onchange="ui.xmY=+this.value;render()">${[Y-1,Y,Y+1].map(y=>`<option value="${y}" ${y===Y?'selected':''}>Dic ${y} – Ene ${y+1}</option>`).join('')}</select>
@@ -1395,14 +1390,13 @@ function xmas(){
     ${isEditor?`<button class="btn" onclick="vacForm(null,{start:'${a}',end:'${a}'})">+ Nueva ausencia</button>`:''}
   </div></div>
   ${needTeam()}
-  <div class="grid4">
+  <div class="grid4" style="grid-template-columns:repeat(3,1fr)">
     <div class="kpi"><div class="n">${peak.k}</div><div class="l">Máximo de ausentes en un día hábil</div>${peak.s?`<div class="muted" style="font-size:12px;margin-top:4px">${DAYS[dow(pd(peak.s))]} ${nice(peak.s)}</div>`:''}</div>
     <div class="kpi"><div class="n" style="${over?'color:var(--bad)':''}">${over}</div><div class="l">Días hábiles por encima del máximo (${max})</div></div>
-    <div class="kpi"><div class="n" style="${nPend?'color:var(--warn)':''}">${nPend}</div><div class="l">Solicitudes pendientes en el periodo</div></div>
     <div class="kpi"><div class="n">${mem.filter(m=>!all.some(v=>v.memberId===m.id && v.status==='Aprobada')).length}</div><div class="l">Integrantes sin vacaciones en el periodo</div></div>
   </div>
   <div class="panel">
-    <div class="xm-leg" style="margin-bottom:12px"><span><i style="background:#4a7bb7"></i>Aprobada</span><span><i style="background:#f2c46d"></i>Pendiente</span><span><i style="background:#f1f3f6"></i>Fin de semana</span><span><i style="background:#fde3e3"></i>Festivo</span>
+    <div class="xm-leg" style="margin-bottom:12px"><span><i style="background:#f8caca"></i>Ausencia</span><span><i style="background:#f1f3f6"></i>Fin de semana</span><span><i style="background:#cde7d3"></i>Festivo</span>
       <span style="margin-left:auto">Días hábiles con <span class="lvl-w" style="padding:0 5px">${max}</span> ausentes = en el máximo · <span class="lvl-b" style="padding:0 5px">${max+1}+</span> = por encima${isEditor?' · Clic en una casilla para registrar o editar':''}</span></div>
     <div class="xm-wrap"><table class="xm">${head}${rows}${foot}</table></div>
     ${isEditor && hidden.length?`<div class="muted" style="font-size:12px;margin-top:10px">Fuera del tablero: ${hidden.filter(id=>member(id)).map(id=>`<span class="pill" style="margin-right:6px">${esc(mName(id))} <span class="lnk" title="Volver a mostrar" onclick="xmasHide('${id}',false)">↩</span></span>`).join('')}</div>`:''}
