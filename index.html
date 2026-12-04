@@ -1372,16 +1372,15 @@ function xmas(){
   const head = `<tr><th></th><th></th>${days.map(x=>`<th class="mo">${x.d.getDate()===1?MONTHS[x.d.getMonth()].slice(0,3).toUpperCase():''}</th>`).join('')}<th></th></tr>
     <tr><th class="nm" style="font-weight:400;color:var(--muted);font-size:11px">Integrante</th><th class="gp">Grupo</th>${days.map(x=>`<th class="dl ${x.hol?'hd':''}">${'LMMJVSD'[dow(x.d)]}</th>`).join('')}<th class="tot dl" title="Días hábiles de ausencia aprobada en el periodo">Días</th></tr>
     <tr><th class="nm"></th><th></th>${days.map(x=>`<th class="dn ${x.hol?'hd':''} ${x.we&&!x.hol?'dl':''} ${x.cv&&isEditor?'holclick':''}" ${x.cv?`title="${esc(coverLabel(x.s))}${isEditor?' · clic para asignar turnos':''}"`:''} ${x.cv&&isEditor?`onclick="holCoverForm('${x.s}')"`:''} style="${x.s===t?'color:var(--accent)':''}">${x.d.getDate()}</th>`).join('')}<th></th></tr>`;
-  const XI = ['🎄','🧦','❄️','⛄','🍬','🎅'];
   const rows = mem.map((m,ri)=>{
     let tot = 0;
     const cells = days.map((x,di)=>{ const v = cellOf(m.id, x.s);
       if(v && v.status==='Aprobada' && !x.we && !x.hol) tot++;
       const ci = x.cv ? (S.holCover?.[x.s]||[]).indexOf(m.id) : -1, cov = ci>=0;
-      const cls = cov ? 'tartan' : v ? (v.status==='Aprobada'?`ap p${(di+ri)%2}`:'pe') : (x.hol?'hol':x.we?'we':'');
+      const cls = cov ? `ap p${(di+ri)%2}` : v ? (v.status==='Aprobada'?'tartan':'pe') : (x.hol?'hol':x.we?'we':'');
       const tip = `${esc(m.name)} · ${DAYS[dow(x.d)]} ${x.d.getDate()} ${MONTHS[x.d.getMonth()].slice(0,3)}${cov?` · ${COVER_SHIFTS[ci]}`:''}${v?` · ${esc(v.type)} (${v.status}) ${nice(v.start)} – ${nice(v.end)}${v.notes?' · '+esc(v.notes):''}`:x.hol?' · '+esc(x.hol.name||'Festivo'):''}`;
       const act = isEditor && (x.hol || (x.cv && !v)) ? `onclick="toggleHolCover('${x.s}','${m.id}')"` : isEditor ? (v && v.id ? `onclick="vacForm('${v.id}')"` : !v ? `onclick="vacForm(null,{memberId:'${m.id}',start:'${x.s}',end:'${x.s}'})"` : '') : '';
-      return `<td><div class="c ${cls} ${act?'click':''}" title="${tip}" ${act}>${!cov && v && v.status==='Aprobada' ? XI[(di*5+ri*3)%XI.length] : ''}</div></td>`; }).join('');
+      return `<td><div class="c ${cls} ${act?'click':''}" title="${tip}" ${act}>${cov ? '❄️' : ''}</div></td>`; }).join('');
     return `<tr><td class="nm"><span class="dot" style="background:${mColor(m.id)}"></span>${esc(m.name)}${isEditor?` <span class="xm-x" title="Quitar del tablero" onclick="xmasHide('${m.id}',true)">✕</span>`:''}</td><td class="gp">${esc(m.group||'')}</td>${cells}<td class="tot">${tot||''}</td></tr>`;
   }).join('');
   // Totales por día
@@ -1411,7 +1410,7 @@ function xmas(){
     <div class="kpi"><div class="n">${mem.filter(m=>!all.some(v=>v.memberId===m.id && v.status==='Aprobada')).length}</div><div class="l">Integrantes sin vacaciones en el periodo</div></div>
   </div>
   <div class="panel">
-    <div class="xm-leg" style="margin-bottom:12px"><span><i style="display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-style:normal;background:#8e1b1b;outline:1px dashed rgba(255,255,255,.6);outline-offset:-3px">🎄</i><i style="display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-style:normal;background:#f1e2bd;outline:1px dashed rgba(142,27,27,.45);outline-offset:-3px;margin-left:-3px">⛄</i>Ausencia</span><span><i style="background:#f1f3f6"></i>Fin de semana</span><span><i style="background:#cde7d3"></i>Festivo</span><span><i class="tartan-sw"></i>Cubre turno (24, 25, 31 dic y 1 ene)</span>
+    <div class="xm-leg" style="margin-bottom:12px"><span><i class="tartan-sw"></i>Ausencia</span><span><i style="background:#f1f3f6"></i>Fin de semana</span><span><i style="background:#cde7d3"></i>Festivo</span><span><i style="display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-style:normal;background:#8e1b1b;outline:1px dashed rgba(255,255,255,.6);outline-offset:-3px">❄️</i>Cubre turno (24, 25, 31 dic y 1 ene)</span>
       <span style="margin-left:auto">Días hábiles con <span class="lvl-w" style="padding:0 5px">${max}</span> ausentes = en el máximo · <span class="lvl-b" style="padding:0 5px">${max+1}+</span> = por encima${isEditor?' · Clic en una casilla para registrar o editar · clic en el 24, 25, 31 o 1 del encabezado para asignar turnos':''}</span></div>
     <div class="xm-wrap"><table class="xm">${head}${rows}${foot}</table></div>
     ${days.some(x=>x.cv)?`<div class="xd-cov">${days.filter(x=>x.cv).map(x=>{ const c=S.holCover?.[x.s]||[];
