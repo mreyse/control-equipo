@@ -1286,8 +1286,6 @@ function dashboard(){
   // Ausentes hoy: ausencias aprobadas + «Horas extras a cambiar» del día (fuera por horas)
   const offToday = [...offOn(t), ...S.vacations.filter(v=>isHX(v) && v.status==='Aprobada' && v.start===t && !offOn(t).some(o=>o.memberId===v.memberId))];
   const gdToday = guardOn(t);
-  const in30 = fd(new Date(Date.now()+30*864e5));
-  const upcoming = S.vacations.filter(v=>v.status==='Aprobada' && v.end>=t && v.start<=in30).sort((a,b)=>a.start.localeCompare(b.start));
   const nextGd = S.oncall.filter(g=>g.end>=t).sort((a,b)=>a.start.localeCompare(b.start)).slice(0,8);
   const conflicts = [];
   S.vacations.filter(v=>['Aprobada','Pendiente'].includes(v.status) && v.end>=t).forEach(v=>vacConflicts(v).forEach(c=>conflicts.push({...c, who:mName(v.memberId), what:`${v.type} ${nice(v.start)}–${nice(v.end)} (${v.status})`})));
@@ -1304,9 +1302,7 @@ function dashboard(){
     <div class="kpi"><div class="n" style="color:var(--warn)">${pend.length + (isEditor ? reqList().filter(reqNeedsAdmin).length : reqList().filter(r=>(reqMine(r)&&['Pendiente','Esperando compañero','Por aprobar'].includes(r.status))||reqIncoming(r)).length)}</div><div class="l">${isEditor?'Solicitudes pendientes':'Mis solicitudes en trámite'}</div></div>
   </div>
   ${(()=>{ const info=noticesPanel(t)+holidaysPanel(t), row=`<div class="grid2 dtop">${todayShifts(t)}${guardTimeline(t)}</div>`;
-     const aus=`<div class="panel"><h3>Ausencias próximas (30 días)</h3>
-      ${upcoming.length? `<table>${upcoming.map(v=>`<tr><td><span class="dot" style="background:${mColor(v.memberId)}"></span>${esc(mName(v.memberId))}</td><td>${esc(v.type)}</td><td class="muted">${nice(v.start)} – ${nice(v.end)}</td></tr>`).join('')}</table>` : '<div class="empty">Nadie ausente en los próximos 30 días</div>'}
-    </div>`;
+     const aus=`<div class="grid2">${nextWeekAbsentPanel(1)}${nextWeekAbsentPanel(2)}</div>`;
      return dashLayoutOf(myMember())==='turnos' ? row+aus+info : info+row+aus; })()}
   <div class="grid2">
     ${isEditor?`<div class="panel"><h3>Pendientes de aprobar</h3>
@@ -1471,8 +1467,8 @@ function calNav(n){
 }
 
 /* Resumen: quién estará ausente la siguiente semana laboral (lun–vie) */
-function nextWeekAbsentPanel(){
-  const mon = pd(mondayOf(todayS())); mon.setDate(mon.getDate()+7);
+function nextWeekAbsentPanel(weeks=1){
+  const mon = pd(mondayOf(todayS())); mon.setDate(mon.getDate()+7*weeks);
   const days = [0,1,2,3,4].map(i=>{ const d=new Date(mon); d.setDate(d.getDate()+i); return fd(d); });
   const fri = days[4];
   const byM = {};
@@ -1496,9 +1492,9 @@ function nextWeekAbsentPanel(){
       <div style="flex:1;min-width:170px"><span class="dot" style="background:${mColor(id)}"></span><b>${esc(mName(id))}</b>
         <div class="muted" style="font-size:12px;margin-left:14px">${o.rest?`Descanso lunes (Mutante)${o.types.size||o.hx.length?' · ':''}`:''}${[...o.types].map(esc).join(' · ')}${n?` · ${n===5?'toda la semana':n+' día(s)'}`:''}${o.longEnd?` · fuera hasta ${nice(o.longEnd)}`:''}${o.hx.length?`${n?' · ':''}Cambio de horas ${o.hx.map(esc).join(', ')}`:''}</div></div>
       <div>${chips(o)}</div></div>`; }).join('');
-  return `<div class="panel"><h3>🗓 Ausentes la próxima semana <span class="muted" style="font-size:13px;font-weight:400">· ${nice(days[0])} – ${nice(fri)}</span></h3>
+  return `<div class="panel"><h3>🗓 ${weeks===1?'Ausentes la próxima semana':'Ausentes en '+(weeks===2?'dos':weeks)+' semanas'} <span class="muted" style="font-size:13px;font-weight:400">· ${nice(days[0])} – ${nice(fri)}</span></h3>
     ${hols.length?`<div class="muted" style="font-size:12px;margin-bottom:6px">🎉 Festivo: ${hols.map(x=>`${DAYS[x.i]} ${pd(x.s).getDate()} · ${esc(x.h.name||'')}`).join(' · ')}</div>`:''}
-    ${rows || '<div class="muted" style="padding:6px 0">Nadie tiene ausencias aprobadas para la próxima semana. 🙌</div>'}</div>`;
+    ${rows || `<div class="muted" style="padding:6px 0">Nadie tiene ausencias aprobadas ${weeks===1?'para la próxima semana':'esa semana'}. 🙌</div>`}</div>`;
 }
 /* ================== Vista: Vacaciones ================== */
 function vacations(){
