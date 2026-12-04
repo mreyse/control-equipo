@@ -300,58 +300,56 @@ table.mh .mrole{display:none}
 @media(max-width:700px){table.mh{min-width:640px;table-layout:auto}table.mh col{width:auto!important}table.mh .rolec,table.mh th:first-child{display:none}table.mh .mrole{display:block;font-size:10.5px;color:var(--muted)}table.mh td.nm{position:sticky;left:0;background:#fff;z-index:1}}
 @media print{aside,.toolbar,button{display:none!important}main{padding:0}}
 /* Vacaciones decembrinas */
-.xm-wrap{overflow-x:auto}
-.xm{width:100%;min-width:900px;table-layout:fixed;border-collapse:collapse;font-size:12px}
-.xm th,.xm td{padding:0;text-align:center;border:none;white-space:nowrap}
-.xm col.we{width:13px}
-.xm .nm{text-align:left;padding:0 8px 0 4px;overflow:hidden;text-overflow:ellipsis;font-weight:500;color:var(--ink)}
-.xm .nm .dot{margin-right:6px}
-.xm .xm-x{color:var(--muted);cursor:pointer;font-size:10px;margin-left:4px;opacity:0}
-.xm tr:hover .xm-x{opacity:1}
-.xm .xm-x:hover{color:var(--bad)}
-.xm .mo th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--ink);padding:0 0 2px 3px}
-.xm .dl{font-size:10px;color:var(--muted);font-weight:500;padding-top:2px}
-.xm .dn{font-size:11px;font-weight:600;color:var(--ink);padding:1px 0 6px}
-.xm .weH{color:#c3c8d1;font-weight:500}
-.xm .holH{color:#7c5cc4}
-.xm .todayH .dn-b{background:var(--accent);color:#fff;border-radius:9px;padding:1px 4px}
-.xm .we{background:#f6f7f9}
-.xm .hol{background:#f3f0fb}
-.xm .wk{box-shadow:inset 2px 0 0 #d5dae3}
-.xm tbody tr.mr td{height:26px}
-.xm tbody tr.mr:hover td{background-color:rgba(47,111,237,.04)}
-.xm tbody tr.mr:hover td.we{background-color:#eef0f4}
-.xm tbody tr.mr:hover td.hol{background-color:#ece7f8}
-.xm .gh td{text-align:left;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:12px 4px 4px}
-.xm .xb{height:16px;margin:0;position:relative;display:flex;align-items:center;justify-content:center}
-.xm .xb.ap{background:#e8736b;color:#fff}
-.xm .xb.pe{background:#fff;box-shadow:inset 0 0 0 1.5px #8fb0e3;color:#4a7bb7}
-.xm .xb.pe.mid{box-shadow:inset 0 1.5px 0 #8fb0e3,inset 0 -1.5px 0 #8fb0e3}
-.xm .xb.pe.s{box-shadow:inset 1.5px 0 0 #8fb0e3,inset 0 1.5px 0 #8fb0e3,inset 0 -1.5px 0 #8fb0e3}
-.xm .xb.pe.e{box-shadow:inset -1.5px 0 0 #8fb0e3,inset 0 1.5px 0 #8fb0e3,inset 0 -1.5px 0 #8fb0e3}
-.xm .xb.s{border-top-left-radius:8px;border-bottom-left-radius:8px;margin-left:2px}
-.xm .xb.e{border-top-right-radius:8px;border-bottom-right-radius:8px;margin-right:2px}
-.xm .xb i{font-style:normal;font-weight:800;font-size:11px;line-height:1}
-.xm .xb i.em{font-size:11px;font-weight:400}
-.xm .click{cursor:pointer}
-.xm td.click:hover .slot{box-shadow:inset 0 0 0 1.5px var(--accent);border-radius:4px}
-.xm .slot{height:16px;margin:0 2px}
-.xm .tot{text-align:right;padding-right:4px}
-.xm .tot b{display:inline-block;min-width:22px;padding:1px 6px;border-radius:10px;background:#f1f3f6;font-size:11px;color:var(--ink)}
-.xm tfoot td{padding-top:2px}
-.xm tfoot tr.sp td{height:10px;border-bottom:1px solid var(--line)}
-.xm tfoot tr.sp2 td{height:8px}
-.xm .ft-l{text-align:left;font-size:11px;color:var(--muted);padding-left:4px}
-.xm .chart{height:44px;vertical-align:bottom}
-.xm .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:44px}
-.xm .col b{font-size:10px;font-weight:700;color:var(--muted);margin-bottom:2px}
-.xm .col span{display:block;width:62%;border-radius:3px 3px 0 0;background:#c9d3e3}
-.xm .col.w span{background:#f0b23c} .xm .col.w b{color:#9a6200}
-.xm .col.b span{background:var(--bad)} .xm .col.b b{color:var(--bad)}
-.xm .av{font-size:10px;color:var(--muted)}
-.xm .pn{font-size:10px;color:#4a7bb7;font-weight:600}
-.xm-leg{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
-.xm-leg .sw{display:inline-block;width:26px;height:12px;border-radius:6px;vertical-align:-2px;margin-right:6px}
+.xd-hero{position:relative;overflow:hidden;border-radius:var(--radius);padding:22px 24px;margin-bottom:16px;color:#fff;
+  background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.18) 0 2px,transparent 3px),radial-gradient(circle at 78% 30%,rgba(255,255,255,.14) 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,rgba(255,255,255,.12) 0 1.5px,transparent 2.5px),radial-gradient(circle at 90% 75%,rgba(255,255,255,.16) 0 2px,transparent 3px),linear-gradient(135deg,#14532d,#166534 55%,#1f7a45)}
+.xd-hero h2{margin:0;font-size:22px;color:#fff}
+.xd-hero .sub{opacity:.8;font-size:13px;margin-top:2px}
+.xd-hero .tb{position:absolute;top:18px;right:20px;display:flex;gap:8px}
+.xd-hero .tb select{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.xd-hero .tb select option{color:#1d2433}
+.xd-hero .tb .btn{background:#fff;color:#14532d}
+.xd-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.xd-kpis div{background:rgba(255,255,255,.12);border-radius:10px;padding:10px 14px}
+.xd-kpis b{display:block;font-size:22px}
+.xd-kpis span{font-size:12px;opacity:.85}
+.xd-week{margin-bottom:14px}
+.xd-wh{display:flex;align-items:baseline;gap:10px;margin:0 2px 6px;font-size:12px;color:var(--muted)}
+.xd-wh b{font-size:13px;color:var(--ink)}
+.xd-days{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.xd-day{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:112px;display:flex;flex-direction:column;gap:6px;position:relative}
+.xd-day.click{cursor:pointer}.xd-day.click:hover{border-color:var(--accent)}
+.xd-day.out{background:transparent;border-style:dashed;opacity:.45}
+.xd-day.today{box-shadow:0 0 0 2px var(--accent)}
+.xd-day.w{border-color:#f0b23c;background:#fffaf0}
+.xd-day.b{border-color:var(--bad);background:#fff6f6}
+.xd-day.hol{background:linear-gradient(160deg,#fdf2f2,#fff);border-color:#f3c9c9}
+.xd-top{display:flex;justify-content:space-between;align-items:baseline}
+.xd-top .d{font-size:20px;font-weight:700;line-height:1}
+.xd-top .n{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-left:6px}
+.xd-top .c{font-size:11px;font-weight:700;border-radius:10px;padding:1px 8px;background:#f1f3f6;color:var(--muted)}
+.xd-day.w .xd-top .c{background:#fde7bd;color:#8a5a00}
+.xd-day.b .xd-top .c{background:var(--bad);color:#fff}
+.xd-meter{height:4px;border-radius:3px;background:#e9edf3;overflow:hidden}
+.xd-meter i{display:block;height:100%;background:#22a06b}
+.xd-day.w .xd-meter i{background:#f0b23c}.xd-day.b .xd-meter i{background:var(--bad)}
+.xd-chips{display:flex;flex-wrap:wrap;gap:4px}
+.xd-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 7px 2px 3px;border-radius:12px;background:#f3f4f7;color:var(--ink);white-space:nowrap}
+.xd-chip i{width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:8px;font-style:normal;font-weight:700}
+.xd-chip.pe{background:#fff;box-shadow:inset 0 0 0 1px #9db8e6;color:#3b64a8}
+.xd-chip.click{cursor:pointer}.xd-chip.click:hover{filter:brightness(.95)}
+.xd-hol{font-size:12px;color:#b03a3a;font-weight:600}
+.xd-none{font-size:11px;color:#22a06b}
+.xd-ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.xd-p{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;position:relative}
+.xd-p .av{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700}
+.xd-p .nm{font-weight:600;font-size:13px}
+.xd-p .rg{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+.xd-p .ds{margin-left:auto;text-align:right;font-size:11px;color:var(--muted);white-space:nowrap}
+.xd-p .ds b{display:block;font-size:18px;color:var(--ink)}
+.xd-p .x{position:absolute;top:4px;right:8px;font-size:11px;color:var(--muted);cursor:pointer;opacity:0}
+.xd-p:hover .x{opacity:1}.xd-p .x:hover{color:var(--bad)}
+.xd-p.none{opacity:.6}
+@media(max-width:900px){.xd-days{grid-template-columns:1fr}.xd-day.out{display:none}.xd-kpis{grid-template-columns:repeat(2,1fr)}.xd-hero .tb{position:static;margin-top:12px;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -1372,8 +1370,6 @@ function dashboard(){
 function xmasYear(){ if(ui.xmY) return ui.xmY; const d=new Date(); return d.getMonth()>=6 ? d.getFullYear() : d.getFullYear()-1; }
 function xmas(){
   const Y = xmasYear(), a = `${Y}-12-01`, b = `${Y+1}-01-15`, t = todayS();
-  const days = []; eachDay(a, b, (s,d)=>{ if(dow(d)<5) days.push({s, d, we:false, mon:dow(d)===0, hol:(h=>h&&!h.off?h:null)(holidayOn(s))}); });
-  days.forEach((x,i)=>{ x.wk = i>0 && x.mon; }); // separador de semana
   const grp = ui.xmGroup || '';
   const hidden = S.settings.xmasHidden || [];
   const gOf = m => m.group || 'Colaboración';
@@ -1382,77 +1378,73 @@ function xmas(){
   // Ausencias aprobadas/pendientes (sin «Horas extras a cambiar») + solicitudes de usuarios aún sin aprobar
   const vacs = S.vacations.filter(v=>!isHX(v) && ['Aprobada','Pendiente'].includes(v.status) && ids.has(v.memberId) && v.end>=a && v.start<=b);
   const reqs = (typeof reqList==='function'?reqList():[]).filter(r=>r.kind==='vac' && r.type!==HX && ['Pendiente','Por aprobar'].includes(r.status) && ids.has(r.memberId) && r.end>=a && r.start<=b)
-    .map(r=>({id:null, reqId:r.id, memberId:r.memberId, type:r.type||'Vacaciones', start:r.start, end:r.end, status:'Pendiente', notes:r.notes||''}));
+    .map(r=>({id:null, memberId:r.memberId, type:r.type||'Vacaciones', start:r.start, end:r.end, status:'Pendiente', notes:r.notes||''}));
   const all = [...vacs, ...reqs];
-  const cellOf = (mid, s) => { const hit = all.filter(v=>v.memberId===mid && inRange(s, v.start, v.end));
-    return hit.find(v=>v.status==='Aprobada') || hit[0] || null; };
-  const bgc = x => [x.hol?'hol':'', x.wk?'wk':''].join(' ');
-  const cols = `<colgroup><col style="width:180px">${days.map(x=>`<col ${x.we?'class="we"':''}>`).join('')}<col style="width:44px"></colgroup>`;
-  // Encabezado: meses, inicial del día, número
-  const months = []; days.forEach(x=>{ const k=x.d.getMonth(); if(!months.length || months[months.length-1].k!==k) months.push({k, n:0}); months[months.length-1].n++; });
-  const head = `<thead>
-    <tr class="mo"><th></th>${months.map(m=>`<th colspan="${m.n}">${MONTHS[m.k].toUpperCase()}</th>`).join('')}<th></th></tr>
-    <tr><th></th>${days.map(x=>`<th class="dl ${bgc(x)} ${x.hol?'holH':x.we?'weH':''}">${x.we?'':'LMMJVSD'[dow(x.d)]}</th>`).join('')}<th class="dl" style="text-align:right;padding-right:6px" title="Días hábiles de ausencia aprobada en el periodo">Días</th></tr>
-    <tr><th></th>${days.map(x=>`<th class="dn ${bgc(x)} ${x.hol?'holH':x.we?'weH':''} ${x.s===t?'todayH':''}" title="${DAYS[dow(x.d)]} ${x.d.getDate()} ${MONTHS[x.d.getMonth()]}${x.hol?' · '+esc(x.hol.name||'Festivo'):''}"><span class="dn-b">${x.we?'·':x.d.getDate()}</span></th>`).join('')}<th></th></tr>
-  </thead>`;
-  // Filas por integrante, agrupadas
-  const rowOf = m => {
-    let tot = 0; const st = days.map(x=>cellOf(m.id, x.s));
-    const cells = days.map((x,i)=>{ const v = st[i];
-      if(v && v.status==='Aprobada' && !x.we && !x.hol) tot++;
-      const tip = `${esc(m.name)} · ${DAYS[dow(x.d)]} ${x.d.getDate()} ${MONTHS[x.d.getMonth()].slice(0,3)}${v?` · ${esc(v.type)} (${v.status==='Aprobada'?'no disponible':'pendiente'}) ${nice(v.start)} – ${nice(v.end)}${v.notes?' · '+esc(v.notes):''}`:x.hol?' · '+esc(x.hol.name||'Festivo'):''}`;
-      const act = isEditor ? (v && v.id ? `onclick="vacForm('${v.id}')"` : !v ? `onclick="vacForm(null,{memberId:'${m.id}',start:'${x.s}',end:'${x.s}'})"` : '') : '';
-      let inner = '';
-      if(v){ const same = k => st[k] && st[k].status===v.status; const sS = !same(i-1), sE = !same(i+1);
-        const cls = (v.status==='Aprobada'?'ap':'pe') + (sS?' s':'') + (sE?' e':'') + (!sS&&!sE?' mid':'');
-        inner = `<div class="xb ${cls}">${sS && !x.we ? (v.status==='Aprobada'?'<i class="em">🎄</i>':'<i>?</i>') : ''}</div>`;
-      } else if(act) inner = '<div class="slot"></div>';
-      return `<td class="${bgc(x)} ${act?'click':''}" title="${tip}" ${act}>${inner}</td>`; }).join('');
-    return `<tr class="mr"><td class="nm" title="${esc(m.name)}"><span class="dot" style="background:${mColor(m.id)}"></span>${esc(m.name)}${isEditor?`<span class="xm-x" title="Quitar del tablero" onclick="event.stopPropagation();xmasHide('${m.id}',true)">✕</span>`:''}</td>${cells}<td class="tot">${tot?`<b>${tot}</b>`:''}</td></tr>`;
-  };
-  const groups = GROUPS.filter(g=>mem.some(m=>gOf(m)===g));
-  const body = `<tbody>${groups.map(g=>`<tr class="gh"><td colspan="${days.length+2}">${esc(g)}</td></tr>${mem.filter(m=>gOf(m)===g).map(rowOf).join('')}`).join('')}</tbody>`;
-  // Totales por día (gráfica de barras)
+  const hit = (m, s) => { const h = all.filter(v=>v.memberId===m.id && inRange(s,v.start,v.end)); return h.find(v=>v.status==='Aprobada') || h[0] || null; };
   const max = S.settings.maxOff || 2, n = mem.length;
-  const aprOn = (m, s) => all.some(v=>v.memberId===m.id && v.status==='Aprobada' && inRange(s,v.start,v.end));
-  const cnt = s => mem.filter(m=>aprOn(m,s)).length;
-  const pend = s => mem.filter(m=>!aprOn(m,s) && all.some(v=>v.memberId===m.id && v.status==='Pendiente' && inRange(s,v.start,v.end))).length;
-  const top = Math.max(max+1, ...days.map(x=>cnt(x.s)));
-  const foot = `<tfoot><tr class="sp"><td colspan="${days.length+2}"></td></tr><tr class="sp2"><td colspan="${days.length+2}"></td></tr>
-    <tr><td class="ft-l" style="vertical-align:bottom;padding-bottom:4px"><b style="color:var(--ink)">Ausentes por día</b></td>${days.map(x=>{ const k=cnt(x.s);
-      if(x.we || x.hol) return `<td class="chart ${bgc(x)}"></td>`;
-      const lv = k>max?'b':k===max?'w':'';
-      const tip = `${DAYS[dow(x.d)]} ${x.d.getDate()}: ${k} ausente(s)` + groups.map(g=>` · ${g}: ${mem.filter(m=>gOf(m)===g && aprOn(m,x.s)).length}`).join('');
-      return `<td class="chart ${bgc(x)}" title="${tip}"><div class="col ${lv}">${k?`<b>${k}</b><span style="height:${Math.max(3,Math.round(30*k/top))}px"></span>`:''}</div></td>`; }).join('')}<td></td></tr>
-    <tr><td class="ft-l">Disponibles</td>${days.map(x=>`<td class="av ${bgc(x)}">${x.we||x.hol?'':n-cnt(x.s)}</td>`).join('')}<td></td></tr>
-    ${all.some(v=>v.status==='Pendiente')?`<tr><td class="ft-l">Por aprobar</td>${days.map(x=>{ const k=x.we||x.hol?0:pend(x.s); return `<td class="pn ${bgc(x)}">${k||''}</td>`; }).join('')}<td></td></tr>`:''}
-  </tfoot>`;
-  // Resumen del periodo
-  const wd = days.filter(x=>!x.we && !x.hol);
-  const peak = wd.reduce((p,x)=>{ const k=cnt(x.s); return k>p.k?{k,s:x.s}:p; }, {k:0,s:null});
-  const over = wd.filter(x=>cnt(x.s)>max).length;
+  const ini = nm => (nm||'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  const short = nm => { const w=(nm||'').split(/\s+/).filter(Boolean); return w[0] + (w[1]?' '+w[1][0]+'.':''); };
+  const hol = s => (h=>h&&!h.off?h:null)(holidayOn(s));
+  // Semanas (lun–vie) que tocan el periodo
+  const weeks = []; let w = pd(mondayOf(a)); const end = pd(b);
+  while(w<=end){ const ds=[0,1,2,3,4].map(k=>{ const d=new Date(w); d.setDate(d.getDate()+k); return fd(d); }); weeks.push(ds); w.setDate(w.getDate()+7); }
+  const dayInfo = s => { const out = mem.map(m=>({m, v:hit(m,s)})).filter(x=>x.v);
+    return { apr: out.filter(x=>x.v.status==='Aprobada'), pen: out.filter(x=>x.v.status!=='Aprobada') }; };
+  const chip = (x) => { const ap = x.v.status==='Aprobada', act = isEditor && x.v.id ? `onclick="event.stopPropagation();vacForm('${x.v.id}')"` : '';
+    return `<span class="xd-chip ${ap?'':'pe'} ${act?'click':''}" ${act} title="${esc(x.m.name)} · ${esc(x.v.type)} (${ap?'aprobada':'pendiente'}) ${nice(x.v.start)} – ${nice(x.v.end)}${x.v.notes?' · '+esc(x.v.notes):''}"><i style="background:${ap?mColor(x.m.id):'#9db8e6'}">${ap?ini(x.m.name):'?'}</i>${esc(short(x.m.name))}</span>`; };
+  let peak={k:0,s:null}, over=0;
+  const weekHTML = weeks.map(ds=>{
+    const tiles = ds.map(s=>{ const d = pd(s);
+      if(s<a || s>b) return `<div class="xd-day out"><div class="xd-top"><span><span class="d">${d.getDate()}</span><span class="n">${DAYS[dow(d)]}</span></span></div></div>`;
+      const h = hol(s), I = dayInfo(s), k = I.apr.length;
+      if(!h){ if(k>peak.k) peak={k,s}; if(k>max) over++; }
+      const lv = h ? 'hol' : k>max ? 'b' : k===max ? 'w' : '';
+      const act = isEditor && !h ? `onclick="vacForm(null,{start:'${s}',end:'${s}'})"` : '';
+      return `<div class="xd-day ${lv} ${s===t?'today':''} ${act?'click':''}" ${act} title="${act?'Clic para registrar una ausencia este día':''}">
+        <div class="xd-top"><span><span class="d">${d.getDate()}</span><span class="n">${DAYS[dow(d)]}${d.getDate()===1||s===a?' · '+MONTHS[d.getMonth()].slice(0,3):''}</span></span>${h?'':`<span class="c" title="Ausentes">${k} fuera</span>`}</div>
+        ${h ? `<div class="xd-hol">${holidayEmoji(h.name||'')} ${esc(h.name||'Festivo')}</div><div class="muted" style="font-size:11px">Día de descanso</div>`
+            : `<div class="xd-meter" title="${n-k} de ${n} disponibles"><i style="width:${n?Math.round(100*(n-k)/n):0}%"></i></div>
+               <div class="muted" style="font-size:11px">${n-k} de ${n} disponibles</div>
+               ${k||I.pen.length ? `<div class="xd-chips">${I.apr.map(chip).join('')}${I.pen.map(chip).join('')}</div>` : '<div class="xd-none">✓ Todos disponibles</div>'}`}
+      </div>`; }).join('');
+    const f = ds.find(s=>s>=a&&s<=b), l = [...ds].reverse().find(s=>s>=a&&s<=b);
+    return `<div class="xd-week"><div class="xd-wh"><b>Semana del ${pd(ds[0]).getDate()} ${MONTHS[pd(ds[0]).getMonth()].slice(0,3).toLowerCase()}</b><span>${nice(f)} – ${nice(l)}</span></div><div class="xd-days">${tiles}</div></div>`;
+  }).join('');
+  // Por integrante
+  const ranges = m => all.filter(v=>v.memberId===m.id).sort((x,y)=>x.start.localeCompare(y.start));
+  const bd = m => all.filter(v=>v.memberId===m.id && v.status==='Aprobada').reduce((tt,v)=>tt+businessDays(v.start<a?a:v.start, v.end>b?b:v.end),0);
+  const fmtR = v => { const s1=pd(v.start), e1=pd(v.end); const m1=MONTHS[s1.getMonth()].slice(0,3).toLowerCase(), m2=MONTHS[e1.getMonth()].slice(0,3).toLowerCase();
+    return v.start===v.end ? `${s1.getDate()} ${m1}` : m1===m2 ? `${s1.getDate()}–${e1.getDate()} ${m1}` : `${s1.getDate()} ${m1} – ${e1.getDate()} ${m2}`; };
+  const people = [...mem].sort((x,y)=>(bd(y)-bd(x)) || x.name.localeCompare(y.name)).map(m=>{ const r=ranges(m), dd=bd(m);
+    return `<div class="xd-p ${r.length?'':'none'}"><div class="av" style="background:${mColor(m.id)}">${ini(m.name)}</div>
+      <div style="min-width:0"><div class="nm">${esc(m.name)}</div><div class="rg">${r.length?r.map(v=>`<span ${isEditor&&v.id?`class="lnk" onclick="vacForm('${v.id}')"`:''} style="${v.status==='Aprobada'?'':'color:#3b64a8'}">${v.status==='Aprobada'?'🎄':'⏳'} ${fmtR(v)}</span>`).join(' · '):'Sin vacaciones en el periodo'}</div></div>
+      <div class="ds"><b>${dd}</b>día${dd===1?'':'s'}</div>
+      ${isEditor?`<span class="x" title="Quitar del tablero" onclick="xmasHide('${m.id}',true)">✕</span>`:''}</div>`; }).join('');
   const nPend = all.filter(v=>v.status==='Pendiente').length;
   return `
-  <div class="head"><h2>🎄 Vacaciones decembrinas</h2><div class="toolbar">
-    <select onchange="ui.xmY=+this.value;render()">${[Y-1,Y,Y+1].map(y=>`<option value="${y}" ${y===Y?'selected':''}>Dic ${y} – Ene ${y+1}</option>`).join('')}</select>
-    <select onchange="ui.xmGroup=this.value;render()"><option value="">Todo el equipo</option>${GROUPS.map(g=>`<option ${g===grp?'selected':''}>${g}</option>`).join('')}</select>
-    ${isEditor?`<button class="btn" onclick="vacForm(null,{start:'${a}',end:'${a}'})">+ Nueva ausencia</button>`:''}
-  </div></div>
-  ${needTeam()}
-  <div class="grid4">
-    <div class="kpi"><div class="n">${peak.k}</div><div class="l">Máximo de ausentes en un día hábil</div>${peak.s?`<div class="muted" style="font-size:12px;margin-top:4px">${DAYS[dow(pd(peak.s))]} ${nice(peak.s)}</div>`:''}</div>
-    <div class="kpi"><div class="n" style="${over?'color:var(--bad)':''}">${over}</div><div class="l">Días hábiles por encima del máximo (${max})</div></div>
-    <div class="kpi"><div class="n" style="${nPend?'color:var(--warn)':''}">${nPend}</div><div class="l">Solicitudes pendientes en el periodo</div></div>
-    <div class="kpi"><div class="n">${mem.filter(m=>!all.some(v=>v.memberId===m.id && v.status==='Aprobada')).length}</div><div class="l">Integrantes sin vacaciones en el periodo</div></div>
+  <div class="xd-hero">
+    <h2>🎄 Vacaciones decembrinas</h2><div class="sub">${nice(a)} – ${nice(b)} · días hábiles${grp?' · '+esc(grp):''}</div>
+    <div class="tb">
+      <select onchange="ui.xmY=+this.value;render()">${[Y-1,Y,Y+1].map(y=>`<option value="${y}" ${y===Y?'selected':''}>Dic ${y} – Ene ${y+1}</option>`).join('')}</select>
+      <select onchange="ui.xmGroup=this.value;render()"><option value="">Todo el equipo</option>${GROUPS.map(g=>`<option ${g===grp?'selected':''}>${g}</option>`).join('')}</select>
+      ${isEditor?`<button class="btn" onclick="vacForm(null,{start:'${a}',end:'${a}'})">+ Nueva ausencia</button>`:''}
+    </div>
+    <div class="xd-kpis">
+      <div><b>${peak.k}</b><span>Máximo fuera en un día${peak.s?` · ${DAYS[dow(pd(peak.s))]} ${pd(peak.s).getDate()} ${MONTHS[pd(peak.s).getMonth()].slice(0,3).toLowerCase()}`:''}</span></div>
+      <div><b>${over}</b><span>Días por encima del máximo (${max})</span></div>
+      <div><b>${nPend}</b><span>Solicitudes pendientes</span></div>
+      <div><b>${mem.filter(m=>!ranges(m).some(v=>v.status==='Aprobada')).length}</b><span>Sin vacaciones en el periodo</span></div>
+    </div>
   </div>
-  <div class="panel">
-    <div class="xm-leg" style="margin-bottom:6px">
-      <span><span class="sw" style="background:#e8736b;text-align:center;font-size:9px;line-height:12px">🎄</span>No disponible (aprobada)</span>
-      <span><span class="sw" style="background:#fff;box-shadow:inset 0 0 0 1.5px #8fb0e3"></span>? Pendiente</span>
-      <span><span class="sw" style="background:#f3f0fb;border-radius:3px;width:12px"></span>Festivo</span>
-      <span><span class="sw" style="background:#d5dae3;border-radius:1px;width:2px;height:14px"></span>Inicio de semana</span>
-      <span style="margin-left:auto">Barras: <b style="color:#9a6200">ámbar</b> = ${max} ausentes (máximo) · <b style="color:var(--bad)">rojo</b> = más${isEditor?' · Clic en una casilla para registrar o editar':''}</span></div>
-    <div class="xm-wrap"><table class="xm">${cols}${head}${body}${foot}</table></div>
+  ${needTeam()}
+  <div class="xm-leg" style="margin:0 2px 12px;display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)">
+    <span><span class="xd-chip" style="padding-right:7px"><i style="background:#64748b">AB</i>Aprobada</span> fuera ese día</span>
+    <span><span class="xd-chip pe" style="padding-right:7px"><i style="background:#9db8e6">?</i>Pendiente</span> por aprobar</span>
+    <span>Borde <b style="color:#b07800">ámbar</b> = ${max} fuera (máximo) · <b style="color:var(--bad)">rojo</b> = más</span>
+    ${isEditor?'<span style="margin-left:auto">Clic en un día para registrar · clic en un nombre para editar</span>':''}
+  </div>
+  ${weekHTML}
+  <div class="panel" style="margin-top:6px"><h3>👥 Por integrante</h3><div class="xd-ppl">${people}</div>
     ${isEditor && hidden.length?`<div class="muted" style="font-size:12px;margin-top:12px">Fuera del tablero: ${hidden.filter(id=>member(id)).map(id=>`<span style="margin-right:12px">${esc(mName(id))} <span class="lnk" title="Volver a mostrar" onclick="xmasHide('${id}',false)">↩</span></span>`).join('')}</div>`:''}
   </div>`;
 }
