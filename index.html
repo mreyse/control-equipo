@@ -1518,7 +1518,10 @@ function vacations(){
       ${myMember()&&myMember().oncall!==false?'<button class="btn sec" onclick="reqGuardSwap()">🚨 Intercambiar guardia</button>':''}
     </div></div>
   ${needTeam()}
-  ${isEditor ? (()=>{ const all=reqList().sort((a,b)=>(reqNeedsAdmin(b)-reqNeedsAdmin(a)) || (b.createdAt||'').localeCompare(a.createdAt||'')).slice(0,30); return all.length?`<div class="panel"><h3>📨 Solicitudes del equipo</h3>${reqRows(all,true)}</div>`:''; })()
+  ${isEditor ? (()=>{ const stOk=r=>ui.vacFilter==='Todas' || r.status===ui.vacFilter || (ui.vacFilter==='Pendiente' && ['Esperando compañero','Por aprobar'].includes(r.status));
+      const whoOk=r=>!ui.vacMember || groupFilter(ui.vacMember, r.memberId) || (r.targetMemberId && groupFilter(ui.vacMember, r.targetMemberId));
+      const filtered=!!ui.vacMember || ui.vacFilter!=='Todas';
+      const all=reqList().filter(r=>stOk(r)&&whoOk(r)).sort((a,b)=>(reqNeedsAdmin(b)-reqNeedsAdmin(a)) || (b.createdAt||'').localeCompare(a.createdAt||'')).slice(0,30); return all.length?`<div class="panel"><h3>📨 Solicitudes del equipo</h3>${reqRows(all,true)}</div>`:(filtered?`<div class="panel"><h3>📨 Solicitudes del equipo</h3><div class="muted" style="padding:6px 0">No hay solicitudes con este filtro.</div></div>`:''); })()
              : `<div class="panel"><h3>📨 Mis solicitudes</h3>${myRequestsPanel()}</div>`}
   ${nextWeekAbsentPanel()}
   <div class="panel">${list.length?`<table>
