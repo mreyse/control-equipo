@@ -301,80 +301,32 @@ table.mh .mrole{display:none}
 @media print{aside,.toolbar,button{display:none!important}main{padding:0}}
 /* Vacaciones decembrinas */
 .xm-wrap{overflow-x:auto}
-.xm{width:100%;min-width:900px;table-layout:fixed;border-collapse:collapse;font-size:12px}
+.xm{border-collapse:separate;border-spacing:2px;font-size:12px;min-width:max-content}
 .xm th,.xm td{padding:0;text-align:center;border:none;white-space:nowrap}
-.xm col.we{width:13px}
-.xm .nm{text-align:left;padding:0 8px 0 4px;overflow:hidden;text-overflow:ellipsis;font-weight:500;color:var(--ink)}
-.xm .nm .dot{margin-right:6px}
+.xm .nm{text-align:left;padding:0 10px 0 2px;position:sticky;left:0;background:var(--panel);z-index:1;font-weight:500}
+.xm .gp{text-align:left;padding-right:10px;color:var(--muted);font-size:11px}
+.xm .c{width:22px;height:20px;border-radius:3px}
+.xm .we{background:#f1f3f6}
+.xm .hol{background:#fde3e3}
+.xm .ap{background:#4a7bb7}
+.xm .pe{background:#f2c46d}
+.xm .click{cursor:pointer}
 .xm .xm-x{color:var(--muted);cursor:pointer;font-size:10px;margin-left:4px;opacity:0}
 .xm tr:hover .xm-x{opacity:1}
 .xm .xm-x:hover{color:var(--bad)}
-.xm .mo th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--ink);padding:0 0 2px 3px}
-.xm .dl{font-size:10px;color:var(--muted);font-weight:500;padding-top:2px}
-.xm .dn{font-size:11px;font-weight:600;color:var(--ink);padding:1px 0 6px}
-.xm .weH{color:#c3c8d1;font-weight:500}
-.xm .holH{color:#7c5cc4}
-.xm .todayH .dn-b{background:var(--accent);color:#fff;border-radius:9px;padding:1px 4px}
-.xm .we{background:#f6f7f9}
-.xm .hol{background:#f3f0fb}
-.xm .wk{box-shadow:inset 2px 0 0 #d5dae3}
-.xm tbody tr.mr td{height:26px}
-.xm tbody tr.mr:hover td{background-color:rgba(47,111,237,.04)}
-.xm tbody tr.mr:hover td.we{background-color:#eef0f4}
-.xm tbody tr.mr:hover td.hol{background-color:#ece7f8}
-.xm .gh td{text-align:left;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:12px 4px 4px}
-.xm .xb{height:16px;margin:0;position:relative;display:flex;align-items:center;justify-content:center}
-.xm .xb.ap{background:#e8736b;color:#fff}
-.xm .xb.pe{background:#fff;box-shadow:inset 0 0 0 1.5px #8fb0e3;color:#4a7bb7}
-.xm .xb.pe.mid{box-shadow:inset 0 1.5px 0 #8fb0e3,inset 0 -1.5px 0 #8fb0e3}
-.xm .xb.pe.s{box-shadow:inset 1.5px 0 0 #8fb0e3,inset 0 1.5px 0 #8fb0e3,inset 0 -1.5px 0 #8fb0e3}
-.xm .xb.pe.e{box-shadow:inset -1.5px 0 0 #8fb0e3,inset 0 1.5px 0 #8fb0e3,inset 0 -1.5px 0 #8fb0e3}
-.xm .xb.s{border-top-left-radius:8px;border-bottom-left-radius:8px;margin-left:2px}
-.xm .xb.e{border-top-right-radius:8px;border-bottom-right-radius:8px;margin-right:2px}
-.xm .xb i{font-style:normal;font-weight:800;font-size:11px;line-height:1}
-.xm .xb i.em{font-size:11px;font-weight:400}
-.xm .click{cursor:pointer}
-.xm td.click:hover .slot{box-shadow:inset 0 0 0 1.5px var(--accent);border-radius:4px}
-.xm .slot{height:16px;margin:0 2px}
-.xm .tot{text-align:right;padding-right:4px}
-.xm .tot b{display:inline-block;min-width:22px;padding:1px 6px;border-radius:10px;background:#f1f3f6;font-size:11px;color:var(--ink)}
-.xm tfoot td{padding-top:2px}
-.xm tfoot tr.sp td{height:10px;border-bottom:1px solid var(--line)}
-.xm tfoot tr.sp2 td{height:8px}
-.xm .ft-l{text-align:left;font-size:11px;color:var(--muted);padding-left:4px}
-.xm .chart{height:44px;vertical-align:bottom}
-.xm .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:44px}
-.xm .col b{font-size:10px;font-weight:700;color:var(--muted);margin-bottom:2px}
-.xm .col span{display:block;width:62%;border-radius:3px 3px 0 0;background:#c9d3e3}
-.xm .col.w span{background:#f0b23c} .xm .col.w b{color:#9a6200}
-.xm .col.b span{background:var(--bad)} .xm .col.b b{color:var(--bad)}
-.xm .av{font-size:10px;color:var(--muted)}
-.xm .pn{font-size:10px;color:#4a7bb7;font-weight:600}
-.xm-leg{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
-.xm-leg .sw{display:inline-block;width:26px;height:12px;border-radius:6px;vertical-align:-2px;margin-right:6px}
-/* refinamiento visual */
-.xm{font-size:12px}
-.xm .nm{font-size:13px;padding-left:2px}
-.xm tbody tr.mr td{height:32px;border-bottom:1px solid #f2f4f7}
-.xm tbody tr.mr:hover td{background-color:#fafbfd}
-.xm .gh td{padding:16px 2px 6px;border-bottom:1px solid var(--line)}
-.xm .wk{box-shadow:inset 1px 0 0 #e3e7ee}
-.xm .hol{background:#faf8fe}
-.xm .xb{height:12px}
-.xm .xb.ap{background:#ef9a93;color:#fff}
-.xm .xb.s{border-top-left-radius:6px;border-bottom-left-radius:6px;margin-left:3px}
-.xm .xb.e{border-top-right-radius:6px;border-bottom-right-radius:6px;margin-right:3px}
-.xm .xb i.em{position:absolute;left:-4px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.18);display:flex;align-items:center;justify-content:center;font-size:10px}
-.xm .xb.pe{height:12px}
-.xm .xb.pe i{font-size:9px}
-.xm .tot b{background:transparent;color:var(--muted);font-weight:600;padding:0}
-.xm .col span{width:46%;background:#dfe4ec;border-radius:2px 2px 0 0}
-.xm .col b{font-weight:600}
-.xm .chart{height:38px}.xm .col{height:38px}
-.xm tfoot tr.sp td{border-bottom:none;height:4px}
-.xd-stats{display:flex;gap:22px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0 0 14px}
-.xd-stats b{color:var(--ink);font-size:15px;margin-right:4px}
-.xd-stats .bad b{color:var(--bad)}.xd-stats .warn b{color:var(--warn)}
+.xm .click:hover{outline:2px solid var(--accent);outline-offset:-2px}
+.xm .dl{color:var(--muted);font-size:10px;font-weight:500}
+.xm .dn{font-weight:700;font-size:12px;padding-bottom:4px}
+.xm .hd{color:var(--bad)}
+.xm .mo{text-align:left;font-weight:700;font-size:11px}
+.xm tr.sep td{border-top:1px solid var(--line);height:6px}
+.xm .ft{font-size:12px;color:var(--muted)}
+.xm .ft.b{font-weight:700;color:var(--ink)}
+.xm .lvl-w{background:var(--warn-soft);color:#8a5a00;border-radius:3px}
+.xm .lvl-b{background:var(--bad-soft);color:var(--bad);border-radius:3px}
+.xm .tot{padding-left:10px;font-weight:600;text-align:right}
+.xm-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
+.xm-leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-3px;margin-right:5px}
 </style>
 </head>
 <body>
@@ -1395,12 +1347,10 @@ function dashboard(){
 function xmasYear(){ if(ui.xmY) return ui.xmY; const d=new Date(); return d.getMonth()>=6 ? d.getFullYear() : d.getFullYear()-1; }
 function xmas(){
   const Y = xmasYear(), a = `${Y}-12-01`, b = `${Y+1}-01-15`, t = todayS();
-  const days = []; eachDay(a, b, (s,d)=>{ if(dow(d)<5) days.push({s, d, we:false, mon:dow(d)===0, hol:(h=>h&&!h.off?h:null)(holidayOn(s))}); });
-  days.forEach((x,i)=>{ x.wk = i>0 && x.mon; }); // separador de semana
+  const days = []; eachDay(a, b, (s,d)=>days.push({s, d, we:dow(d)>=5, hol:(h=>h&&!h.off?h:null)(holidayOn(s))}));
   const grp = ui.xmGroup || '';
   const hidden = S.settings.xmasHidden || [];
-  const gOf = m => m.group || 'Colaboración';
-  const mem = GROUPS.flatMap(g=>S.members.filter(m=>gOf(m)===g)).filter(m=>(!grp || gOf(m)===grp) && !hidden.includes(m.id));
+  const mem = GROUPS.flatMap(g=>S.members.filter(m=>(m.group||'Colaboración')===g)).filter(m=>(!grp || (m.group||'Colaboración')===grp) && !hidden.includes(m.id));
   const ids = new Set(mem.map(m=>m.id));
   // Ausencias aprobadas/pendientes (sin «Horas extras a cambiar») + solicitudes de usuarios aún sin aprobar
   const vacs = S.vacations.filter(v=>!isHX(v) && ['Aprobada','Pendiente'].includes(v.status) && ids.has(v.memberId) && v.end>=a && v.start<=b);
@@ -1409,50 +1359,34 @@ function xmas(){
   const all = [...vacs, ...reqs];
   const cellOf = (mid, s) => { const hit = all.filter(v=>v.memberId===mid && inRange(s, v.start, v.end));
     return hit.find(v=>v.status==='Aprobada') || hit[0] || null; };
-  const bgc = x => [x.hol?'hol':'', x.wk?'wk':''].join(' ');
-  const cols = `<colgroup><col style="width:180px">${days.map(x=>`<col ${x.we?'class="we"':''}>`).join('')}<col style="width:44px"></colgroup>`;
-  // Encabezado: meses, inicial del día, número
-  const months = []; days.forEach(x=>{ const k=x.d.getMonth(); if(!months.length || months[months.length-1].k!==k) months.push({k, n:0}); months[months.length-1].n++; });
-  const head = `<thead>
-    <tr class="mo"><th></th>${months.map(m=>`<th colspan="${m.n}">${MONTHS[m.k].toUpperCase()}</th>`).join('')}<th></th></tr>
-    <tr><th></th>${days.map(x=>`<th class="dl ${bgc(x)} ${x.hol?'holH':x.we?'weH':''}">${x.hol?holidayEmoji(x.hol.name||''):'LMMJVSD'[dow(x.d)]}</th>`).join('')}<th class="dl" style="text-align:right;padding-right:6px" title="Días hábiles de ausencia aprobada en el periodo">Días</th></tr>
-    <tr><th></th>${days.map(x=>`<th class="dn ${bgc(x)} ${x.hol?'holH':x.we?'weH':''} ${x.s===t?'todayH':''}" title="${DAYS[dow(x.d)]} ${x.d.getDate()} ${MONTHS[x.d.getMonth()]}${x.hol?' · '+esc(x.hol.name||'Festivo'):''}"><span class="dn-b">${x.we?'·':x.d.getDate()}</span></th>`).join('')}<th></th></tr>
-  </thead>`;
-  // Filas por integrante, agrupadas
-  const rowOf = m => {
-    let tot = 0; const st = days.map(x=>cellOf(m.id, x.s));
-    const cells = days.map((x,i)=>{ const v = st[i];
+  const head = `<tr><th></th><th></th>${days.map(x=>`<th class="mo">${x.d.getDate()===1?MONTHS[x.d.getMonth()].slice(0,3).toUpperCase():''}</th>`).join('')}<th></th></tr>
+    <tr><th class="nm" style="font-weight:400;color:var(--muted);font-size:11px">Integrante</th><th class="gp">Grupo</th>${days.map(x=>`<th class="dl ${x.hol?'hd':''}">${'LMMJVSD'[dow(x.d)]}</th>`).join('')}<th class="tot dl" title="Días hábiles de ausencia aprobada en el periodo">Días</th></tr>
+    <tr><th class="nm"></th><th></th>${days.map(x=>`<th class="dn ${x.hol?'hd':''} ${x.we&&!x.hol?'dl':''}" ${x.hol?`title="${esc(x.hol.name||'Festivo')}"`:''} style="${x.s===t?'color:var(--accent)':''}">${x.d.getDate()}</th>`).join('')}<th></th></tr>`;
+  const rows = mem.map(m=>{
+    let tot = 0;
+    const cells = days.map(x=>{ const v = cellOf(m.id, x.s);
       if(v && v.status==='Aprobada' && !x.we && !x.hol) tot++;
-      const tip = `${esc(m.name)} · ${DAYS[dow(x.d)]} ${x.d.getDate()} ${MONTHS[x.d.getMonth()].slice(0,3)}${v?` · ${esc(v.type)} (${v.status==='Aprobada'?'no disponible':'pendiente'}) ${nice(v.start)} – ${nice(v.end)}${v.notes?' · '+esc(v.notes):''}`:x.hol?' · '+esc(x.hol.name||'Festivo'):''}`;
+      const cls = v ? (v.status==='Aprobada'?'ap':'pe') : (x.hol?'hol':x.we?'we':'');
+      const tip = `${esc(m.name)} · ${DAYS[dow(x.d)]} ${x.d.getDate()} ${MONTHS[x.d.getMonth()].slice(0,3)}${v?` · ${esc(v.type)} (${v.status}) ${nice(v.start)} – ${nice(v.end)}${v.notes?' · '+esc(v.notes):''}`:x.hol?' · '+esc(x.hol.name||'Festivo'):''}`;
       const act = isEditor ? (v && v.id ? `onclick="vacForm('${v.id}')"` : !v ? `onclick="vacForm(null,{memberId:'${m.id}',start:'${x.s}',end:'${x.s}'})"` : '') : '';
-      let inner = '';
-      if(v){ const same = k => st[k] && st[k].status===v.status; const sS = !same(i-1), sE = !same(i+1);
-        const cls = (v.status==='Aprobada'?'ap':'pe') + (sS?' s':'') + (sE?' e':'') + (!sS&&!sE?' mid':'');
-        inner = `<div class="xb ${cls}">${sS && !x.we ? (v.status==='Aprobada'?'<i class="em">🎄</i>':'<i>?</i>') : ''}</div>`;
-      } else if(act) inner = '<div class="slot"></div>';
-      return `<td class="${bgc(x)} ${act?'click':''}" title="${tip}" ${act}>${inner}</td>`; }).join('');
-    return `<tr class="mr"><td class="nm" title="${esc(m.name)}"><span class="dot" style="background:${mColor(m.id)}"></span>${esc(m.name)}${isEditor?`<span class="xm-x" title="Quitar del tablero" onclick="event.stopPropagation();xmasHide('${m.id}',true)">✕</span>`:''}</td>${cells}<td class="tot">${tot?`<b>${tot}</b>`:''}</td></tr>`;
-  };
-  const groups = GROUPS.filter(g=>mem.some(m=>gOf(m)===g));
-  const body = `<tbody>${groups.map(g=>`<tr class="gh"><td colspan="${days.length+2}">${esc(g)}</td></tr>${mem.filter(m=>gOf(m)===g).map(rowOf).join('')}`).join('')}</tbody>`;
-  // Totales por día (gráfica de barras)
+      return `<td><div class="c ${cls} ${act?'click':''}" title="${tip}" ${act}></div></td>`; }).join('');
+    return `<tr><td class="nm"><span class="dot" style="background:${mColor(m.id)}"></span>${esc(m.name)}${isEditor?` <span class="xm-x" title="Quitar del tablero" onclick="xmasHide('${m.id}',true)">✕</span>`:''}</td><td class="gp">${esc(m.group||'')}</td>${cells}<td class="tot">${tot||''}</td></tr>`;
+  }).join('');
+  // Totales por día
   const max = S.settings.maxOff || 2, n = mem.length;
-  const aprOn = (m, s) => all.some(v=>v.memberId===m.id && v.status==='Aprobada' && inRange(s,v.start,v.end));
-  const cnt = s => mem.filter(m=>aprOn(m,s)).length;
-  const pend = s => mem.filter(m=>!aprOn(m,s) && all.some(v=>v.memberId===m.id && v.status==='Pendiente' && inRange(s,v.start,v.end))).length;
-  const top = Math.max(max+1, ...days.map(x=>cnt(x.s)));
-  const foot = `<tfoot><tr class="sp"><td colspan="${days.length+2}"></td></tr><tr class="sp2"><td colspan="${days.length+2}"></td></tr>
-    <tr><td class="ft-l" style="vertical-align:bottom;padding-bottom:4px">Ausentes por día</td>${days.map(x=>{ const k=cnt(x.s);
-      if(x.we || x.hol) return `<td class="chart ${bgc(x)}"></td>`;
-      const lv = k>max?'b':k===max?'w':'';
-      const tip = `${DAYS[dow(x.d)]} ${x.d.getDate()}: ${k} ausente(s)` + groups.map(g=>` · ${g}: ${mem.filter(m=>gOf(m)===g && aprOn(m,x.s)).length}`).join('');
-      return `<td class="chart ${bgc(x)}" title="${tip}"><div class="col ${lv}">${k?`<b>${k}</b><span style="height:${Math.max(3,Math.round(30*k/top))}px"></span>`:''}</div></td>`; }).join('')}<td></td></tr>
-    ${all.some(v=>v.status==='Pendiente')?`<tr><td class="ft-l">Por aprobar</td>${days.map(x=>{ const k=x.we||x.hol?0:pend(x.s); return `<td class="pn ${bgc(x)}">${k||''}</td>`; }).join('')}<td></td></tr>`:''}
-  </tfoot>`;
+  const cnt = (s, f) => mem.filter(m=>f(m) && all.some(v=>v.memberId===m.id && v.status==='Aprobada' && inRange(s,v.start,v.end))).length;
+  const pend = s => mem.filter(m=>!all.some(v=>v.memberId===m.id && v.status==='Aprobada' && inRange(s,v.start,v.end)) && all.some(v=>v.memberId===m.id && v.status==='Pendiente' && inRange(s,v.start,v.end))).length;
+  const bg = x => x.hol ? 'background:#fde3e3' : x.we ? 'background:#f6f7f9' : '';
+  const line = (label, fn, bold, lvl) => `<tr><td class="nm ft ${bold?'b':''}" style="${bold?'':'padding-left:12px'}">${label}</td><td></td>${days.map(x=>{ const k=fn(x.s); const c = lvl && k && !x.we && !x.hol ? (k>max?'lvl-b':k===max?'lvl-w':'') : '';
+      return `<td class="ft ${bold?'b':''}" style="${bg(x)}"><span class="${c}" style="display:inline-block;min-width:18px">${k||''}</span></td>`; }).join('')}<td></td></tr>`;
+  const gRows = grp ? '' : GROUPS.filter(g=>mem.some(m=>(m.group||'Colaboración')===g)).map(g=>line(esc(g), s=>cnt(s, m=>(m.group||'Colaboración')===g))).join('');
+  const foot = `<tr class="sep"><td colspan="${days.length+3}"></td></tr>
+    ${line('Ausentes', s=>cnt(s,()=>true), true, true)}${gRows}${line('Pendientes', pend)}
+    <tr><td class="nm ft">Disponibles</td><td></td>${days.map(x=>`<td class="ft" style="${bg(x)}">${n - cnt(x.s,()=>true)}</td>`).join('')}<td></td></tr>`;
   // Resumen del periodo
   const wd = days.filter(x=>!x.we && !x.hol);
-  const peak = wd.reduce((p,x)=>{ const k=cnt(x.s); return k>p.k?{k,s:x.s}:p; }, {k:0,s:null});
-  const over = wd.filter(x=>cnt(x.s)>max).length;
+  const peak = wd.reduce((p,x)=>{ const k=cnt(x.s,()=>true); return k>p.k?{k,s:x.s}:p; }, {k:0,s:null});
+  const over = wd.filter(x=>cnt(x.s,()=>true)>max).length;
   const nPend = all.filter(v=>v.status==='Pendiente').length;
   return `
   <div class="head"><h2>🎄 Vacaciones decembrinas</h2><div class="toolbar">
@@ -1461,20 +1395,17 @@ function xmas(){
     ${isEditor?`<button class="btn" onclick="vacForm(null,{start:'${a}',end:'${a}'})">+ Nueva ausencia</button>`:''}
   </div></div>
   ${needTeam()}
+  <div class="grid4">
+    <div class="kpi"><div class="n">${peak.k}</div><div class="l">Máximo de ausentes en un día hábil</div>${peak.s?`<div class="muted" style="font-size:12px;margin-top:4px">${DAYS[dow(pd(peak.s))]} ${nice(peak.s)}</div>`:''}</div>
+    <div class="kpi"><div class="n" style="${over?'color:var(--bad)':''}">${over}</div><div class="l">Días hábiles por encima del máximo (${max})</div></div>
+    <div class="kpi"><div class="n" style="${nPend?'color:var(--warn)':''}">${nPend}</div><div class="l">Solicitudes pendientes en el periodo</div></div>
+    <div class="kpi"><div class="n">${mem.filter(m=>!all.some(v=>v.memberId===m.id && v.status==='Aprobada')).length}</div><div class="l">Integrantes sin vacaciones en el periodo</div></div>
+  </div>
   <div class="panel">
-    <div class="xd-stats">
-      <span><b>${peak.k}</b>máximo fuera en un día${peak.s?` (${DAYS[dow(pd(peak.s))].toLowerCase()} ${pd(peak.s).getDate()})`:''}</span>
-      <span class="${over?'bad':''}"><b>${over}</b>día${over===1?'':'s'} sobre el máximo de ${max}</span>
-      <span class="${nPend?'warn':''}"><b>${nPend}</b>pendiente${nPend===1?'':'s'}</span>
-      <span><b>${mem.filter(m=>!all.some(v=>v.memberId===m.id && v.status==='Aprobada')).length}</b>sin vacaciones</span>
-    </div>
-    <div class="xm-leg" style="margin-bottom:6px">
-      <span><span class="sw" style="background:#ef9a93;height:10px"></span>🎄 Vacaciones aprobadas</span>
-      <span><span class="sw" style="background:#fff;box-shadow:inset 0 0 0 1.5px #8fb0e3;height:10px"></span>Pendiente</span>
-      <span><span class="sw" style="background:#f1edfb;border-radius:3px;width:12px"></span>Festivo</span>
-      <span style="margin-left:auto"><b style="color:#9a6200">ámbar</b> = en el máximo · <b style="color:var(--bad)">rojo</b> = por encima${isEditor?' · Clic en una casilla para registrar o editar':''}</span></div>
-    <div class="xm-wrap"><table class="xm">${cols}${head}${body}${foot}</table></div>
-    ${isEditor && hidden.length?`<div class="muted" style="font-size:12px;margin-top:12px">Fuera del tablero: ${hidden.filter(id=>member(id)).map(id=>`<span style="margin-right:12px">${esc(mName(id))} <span class="lnk" title="Volver a mostrar" onclick="xmasHide('${id}',false)">↩</span></span>`).join('')}</div>`:''}
+    <div class="xm-leg" style="margin-bottom:12px"><span><i style="background:#4a7bb7"></i>Aprobada</span><span><i style="background:#f2c46d"></i>Pendiente</span><span><i style="background:#f1f3f6"></i>Fin de semana</span><span><i style="background:#fde3e3"></i>Festivo</span>
+      <span style="margin-left:auto">Días hábiles con <span class="lvl-w" style="padding:0 5px">${max}</span> ausentes = en el máximo · <span class="lvl-b" style="padding:0 5px">${max+1}+</span> = por encima${isEditor?' · Clic en una casilla para registrar o editar':''}</span></div>
+    <div class="xm-wrap"><table class="xm">${head}${rows}${foot}</table></div>
+    ${isEditor && hidden.length?`<div class="muted" style="font-size:12px;margin-top:10px">Fuera del tablero: ${hidden.filter(id=>member(id)).map(id=>`<span class="pill" style="margin-right:6px">${esc(mName(id))} <span class="lnk" title="Volver a mostrar" onclick="xmasHide('${id}',false)">↩</span></span>`).join('')}</div>`:''}
   </div>`;
 }
 function xmasHide(id, hide){ if(!isEditor) return; const h=new Set(S.settings.xmasHidden||[]); hide?h.add(id):h.delete(id); S.settings.xmasHidden=[...h]; save(); render(); toast(hide?'Quitado del tablero':'De vuelta en el tablero'); }
