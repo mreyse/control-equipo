@@ -308,8 +308,11 @@ table.mh .mrole{display:none}
 .xm .c{width:22px;height:20px;border-radius:3px}
 .xm .we{background:#f1f3f6}
 .xm .hol{background:#fde3e3}
-.xm .ap{background:#4a7bb7}
-.xm .pe{background:#f2c46d}
+.xm .c{display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1;font-weight:700}
+.xm .ap{background:#f2c46d;color:#7a4a00}
+.xm .ap::before{content:"⊘"}
+.xm .pe{background:#e6eefb;color:#4a7bb7;box-shadow:inset 0 0 0 1px #4a7bb7}
+.xm .pe::before{content:"?";font-size:11px}
 .xm .click{cursor:pointer}
 .xm .xm-x{color:var(--muted);cursor:pointer;font-size:10px;margin-left:4px;opacity:0}
 .xm tr:hover .xm-x{opacity:1}
@@ -1402,7 +1405,7 @@ function xmas(){
     <div class="kpi"><div class="n">${mem.filter(m=>!all.some(v=>v.memberId===m.id && v.status==='Aprobada')).length}</div><div class="l">Integrantes sin vacaciones en el periodo</div></div>
   </div>
   <div class="panel">
-    <div class="xm-leg" style="margin-bottom:12px"><span><i style="background:#4a7bb7"></i>Aprobada</span><span><i style="background:#f2c46d"></i>Pendiente</span><span><i style="background:#f1f3f6"></i>Fin de semana</span><span><i style="background:#fde3e3"></i>Festivo</span>
+    <div class="xm-leg" style="margin-bottom:12px"><span><i style="background:#f2c46d;color:#7a4a00;font-style:normal;font-weight:700;font-size:11px;text-align:center;line-height:14px">⊘</i>Aprobada (no disponible)</span><span><i style="background:#e6eefb;color:#4a7bb7;box-shadow:inset 0 0 0 1px #4a7bb7;font-style:normal;font-weight:700;font-size:10px;text-align:center;line-height:14px">?</i>Pendiente</span><span><i style="background:#f1f3f6"></i>Fin de semana</span><span><i style="background:#fde3e3"></i>Festivo</span>
       <span style="margin-left:auto">Días hábiles con <span class="lvl-w" style="padding:0 5px">${max}</span> ausentes = en el máximo · <span class="lvl-b" style="padding:0 5px">${max+1}+</span> = por encima${isEditor?' · Clic en una casilla para registrar o editar':''}</span></div>
     <div class="xm-wrap"><table class="xm">${head}${rows}${foot}</table></div>
     ${isEditor && hidden.length?`<div class="muted" style="font-size:12px;margin-top:10px">Fuera del tablero: ${hidden.filter(id=>member(id)).map(id=>`<span class="pill" style="margin-right:6px">${esc(mName(id))} <span class="lnk" title="Volver a mostrar" onclick="xmasHide('${id}',false)">↩</span></span>`).join('')}</div>`:''}
