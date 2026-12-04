@@ -1610,7 +1610,7 @@ function nextWeekAbsentPanel(weeks=1){
   const hols = days.map((s,i)=>({s,i,h:holidayOn(s)})).filter(x=>x.h && !x.h.off);
   const ids = Object.keys(byM).sort((a,b)=>{ const first=o=>Math.min(...o.days,...(o.rest||[]),9), fa=first(byM[a]), fb=first(byM[b]); return (!!byM[a].longEnd - !!byM[b].longEnd) || fa-fb || mName(a).localeCompare(mName(b)); });
   const chips = o => days.map((s,i)=>{ const on=o.days.has(i), rest=o.rest&&o.rest.has(i), hol=hols.some(x=>x.i===i);
-    return `<span title="${DAYS[i]} ${pd(s).getDate()}${rest?' · Descanso (Mutante)':''}" style="display:inline-block;width:26px;text-align:center;font-size:11px;padding:2px 0;margin-right:3px;border-radius:5px;${on?'background:#dc2626;color:#fff;font-weight:600':rest?'background:#fde8e8;color:#dc2626;font-weight:600;outline:1px dashed #dc2626;outline-offset:-1px':hol?'background:#fef3c7;color:#92400e':'background:#f1f3f6;color:#9aa1ab'}">${DAYS[i].slice(0,2)}</span>`; }).join('');
+    return `<span title="${DAYS[i]} ${pd(s).getDate()}${rest?' · Descanso (Mutante)':''}" style="display:inline-block;width:26px;text-align:center;font-size:11px;padding:2px 0;margin-right:3px;border-radius:5px;${on||rest?'background:#fde8e8;color:#dc2626;font-weight:600;outline:1px dashed #dc2626;outline-offset:-1px':hol?'background:#fef3c7;color:#92400e':'background:#2563eb;color:#fff;font-weight:600'}">${DAYS[i].slice(0,2)}</span>`; }).join('');
   const rows = ids.map(id=>{ const o=byM[id]; const n=o.days.size;
     return `<div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line,#eef0f3);flex-wrap:wrap">
       <div style="flex:1;min-width:170px"><span class="dot" style="background:${mColor(id)}"></span><b>${esc(mName(id))}</b>
