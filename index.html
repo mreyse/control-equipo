@@ -1470,6 +1470,29 @@ function calNav(n){
   ui.calDate=fd(d); render();
 }
 
+/* Resumen: quién estará ausente la siguiente semana laboral (lun–vie) */
+function nextWeekAbsentPanel(){
+  const mon = pd(mondayOf(todayS())); mon.setDate(mon.getDate()+7);
+  const days = [0,1,2,3,4].map(i=>{ const d=new Date(mon); d.setDate(d.getDate()+i); return fd(d); });
+  const fri = days[4];
+  const byM = {};
+  days.forEach((s,i)=>{
+    offOn(s).forEach(v=>{ const o=byM[v.memberId]||(byM[v.memberId]={days:new Set(),types:new Set(),hx:[]}); o.days.add(i); o.types.add(v.type); });
+    S.vacations.filter(v=>isHX(v) && v.status==='Aprobada' && v.start===s).forEach(v=>{ const o=byM[v.memberId]||(byM[v.memberId]={days:new Set(),types:new Set(),hx:[]}); o.hx.push(`${DAYS[i]} ${v.tStart||''}–${v.tEnd||''}`); });
+  });
+  const hols = days.map((s,i)=>({s,i,h:holidayOn(s)})).filter(x=>x.h && !x.h.off);
+  const ids = Object.keys(byM).sort((a,b)=>{ const fa=Math.min(...byM[a].days,9), fb=Math.min(...byM[b].days,9); return fa-fb || mName(a).localeCompare(mName(b)); });
+  const chips = o => days.map((s,i)=>{ const on=o.days.has(i), hol=hols.some(x=>x.i===i);
+    return `<span title="${DAYS[i]} ${pd(s).getDate()}" style="display:inline-block;width:26px;text-align:center;font-size:11px;padding:2px 0;margin-right:3px;border-radius:5px;${on?'background:var(--accent,#2563eb);color:#fff;font-weight:600':hol?'background:#fef3c7;color:#92400e':'background:#f1f3f6;color:#9aa1ab'}">${DAYS[i].slice(0,2)}</span>`; }).join('');
+  const rows = ids.map(id=>{ const o=byM[id]; const n=o.days.size;
+    return `<div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line,#eef0f3);flex-wrap:wrap">
+      <div style="flex:1;min-width:170px"><span class="dot" style="background:${mColor(id)}"></span><b>${esc(mName(id))}</b>
+        <div class="muted" style="font-size:12px;margin-left:14px">${[...o.types].map(esc).join(' · ')}${n?` · ${n===5?'toda la semana':n+' día(s)'}`:''}${o.hx.length?`${n?' · ':''}Cambio de horas ${o.hx.map(esc).join(', ')}`:''}</div></div>
+      <div>${chips(o)}</div></div>`; }).join('');
+  return `<div class="panel"><h3>🗓 Ausentes la próxima semana <span class="muted" style="font-size:13px;font-weight:400">· ${nice(days[0])} – ${nice(fri)}</span></h3>
+    ${hols.length?`<div class="muted" style="font-size:12px;margin-bottom:6px">🎉 Festivo: ${hols.map(x=>`${DAYS[x.i]} ${pd(x.s).getDate()} · ${esc(x.h.name||'')}`).join(' · ')}</div>`:''}
+    ${rows || '<div class="muted" style="padding:6px 0">Nadie tiene ausencias aprobadas para la próxima semana. 🙌</div>'}</div>`;
+}
 /* ================== Vista: Vacaciones ================== */
 function vacations(){
   const t = todayS();
@@ -1492,6 +1515,7 @@ function vacations(){
   ${needTeam()}
   ${isEditor ? (()=>{ const all=reqList().sort((a,b)=>(reqNeedsAdmin(b)-reqNeedsAdmin(a)) || (b.createdAt||'').localeCompare(a.createdAt||'')).slice(0,30); return all.length?`<div class="panel"><h3>📨 Solicitudes del equipo</h3>${reqRows(all,true)}</div>`:''; })()
              : `<div class="panel"><h3>📨 Mis solicitudes</h3>${myRequestsPanel()}</div>`}
+  ${nextWeekAbsentPanel()}
   <div class="panel">${list.length?`<table>
     <tr><th>Integrante</th><th>Tipo</th><th>Fechas</th><th title="Lunes a viernes, sin contar días festivos">Duración <span class="muted" style="text-transform:none;font-weight:400">(días hábiles)</span></th><th>Estado</th><th>Solicitada</th>${isEditor?'<th>Alertas</th>':''}<th></th></tr>
     ${list.map(v=>{ const c=['Aprobada','Pendiente'].includes(v.status)?vacConflicts(v):[]; return `<tr>
