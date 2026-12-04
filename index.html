@@ -1304,17 +1304,11 @@ function dashboard(){
   ${(()=>{ const info=noticesPanel(t)+holidaysPanel(t), row=`<div class="grid2 dtop">${todayShifts(t)}${guardTimeline(t)}</div>`;
      const aus=`<div class="grid2">${nextWeekAbsentPanel(1)}${nextWeekAbsentPanel(2)}</div>`;
      return dashLayoutOf(myMember())==='turnos' ? row+aus+info : info+row+aus; })()}
-  <div class="grid2">
     ${isEditor?`<div class="panel"><h3>Pendientes de aprobar</h3>
       ${adminRequestsHTML()}
       ${pend.length? `<table>${pend.map(v=>`<tr><td><span class="dot" style="background:${mColor(v.memberId)}"></span>${esc(mName(v.memberId))}<br><span class="muted">${esc(v.type)} · ${vacWhen(v)} · ${vacDur(v)}</span></td>
         <td style="text-align:right;white-space:nowrap"><button class="btn ok sm" onclick="setStatus('${v.id}','Aprobada')">Aprobar</button> <button class="btn bad sm" onclick="setStatus('${v.id}','Rechazada')">Rechazar</button></td></tr>`).join('')}</table>` : (adminRequestsHTML()?'':'<div class="empty">No hay solicitudes pendientes 🎉</div>')}
     </div>`:`<div class="panel"><h3>Mis solicitudes</h3>${myRequestsPanel()}</div>`}
-    <div class="panel"><h3>${isEditor?'Saldo de vacaciones':'Mi saldo de vacaciones'} ${yr}</h3>
-      ${(()=>{ const rows = isEditor ? S.members : (myMember()?[myMember()]:[]); if(!isEditor && !rows.length) return `<div class="empty">Tu usuario (${esc(fbUser?.email||'')}) no está vinculado a ningún integrante.<br>Pide al administrador que registre ese correo en tu ficha de Equipo.</div>`; return ''; })()}
-      ${(isEditor ? S.members : (myMember()?[myMember()]:[])).length? `<table><tr><th>Integrante</th><th>Usados</th><th>Pend.</th><th>Disp.</th><th></th></tr>${(isEditor ? S.members : [myMember()]).map(m=>{ const tot=m.vacDays??S.settings.defaultDays, u=usedDays(m.id,yr), p=pendingDays(m.id,yr); return `<tr><td><span class="dot" style="background:${m.color}"></span>${esc(m.name)}</td><td>${u}</td><td>${p}</td><td><b style="color:${tot-u<0?'var(--bad)':'inherit'}">${tot-u}</b> / ${tot}</td><td><div class="bar"><i style="width:${Math.min(100,u/Math.max(tot,1)*100)}%;background:${m.color}"></i></div></td></tr>`;}).join('')}</table>` : ''}
-    </div>
-  </div>
   ${isEditor && conflicts.length?`<div class="panel"><h3>⚠️ Conflictos detectados (${conflicts.length})</h3>${conflicts.map(c=>`<div class="alert ${c.lvl}"><b>${esc(c.who)}</b> · ${esc(c.what)}<br>${esc(c.msg)}</div>`).join('')}</div>`:''}`;
 }
 
