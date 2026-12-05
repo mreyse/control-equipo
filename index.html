@@ -1654,7 +1654,7 @@ function vacations(){
       const all=reqList().filter(r=>stOk(r)&&whoOk(r)).sort((a,b)=>(reqNeedsAdmin(b)-reqNeedsAdmin(a)) || (b.createdAt||'').localeCompare(a.createdAt||'')).slice(0,30); return all.length?`<div class="panel"><h3>📨 Solicitudes del equipo</h3>${reqRows(all,true)}</div>`:(filtered?`<div class="panel"><h3>📨 Solicitudes del equipo</h3><div class="muted" style="padding:6px 0">No hay solicitudes con este filtro.</div></div>`:''); })()
              : `<div class="panel"><h3>📨 Mis solicitudes</h3>${myRequestsPanel()}</div>`}
   ${isEditor ? '' : nextWeekAbsentPanel()}
-  <div class="panel">${list.length?`<table>
+  ${isEditor?`<div class="panel">${list.length?`<table>
     <tr><th>Integrante</th><th>Tipo</th><th>Fechas</th><th title="Lunes a viernes, sin contar días festivos">Duración <span class="muted" style="text-transform:none;font-weight:400">(días hábiles)</span></th><th>Estado</th><th>Solicitada</th>${isEditor?'<th>Alertas</th>':''}<th></th></tr>
     ${list.map(v=>{ const c=['Aprobada','Pendiente'].includes(v.status)?vacConflicts(v):[]; return `<tr>
       <td><span class="dot" style="background:${mColor(v.memberId)}"></span>${esc(mName(v.memberId))}</td>
@@ -1668,7 +1668,7 @@ function vacations(){
         ${v.status==='Pendiente'?`<button class="btn ok sm" onclick="setStatus('${v.id}','Aprobada')">✓</button> <button class="btn bad sm" onclick="setStatus('${v.id}','Rechazada')">✕</button>`:''}
         <button class="btn sec sm" onclick="vacForm('${v.id}')">Editar</button></td></tr>`;}).join('')}
   </table>`:'<div class="empty">No hay solicitudes vigentes o próximas con este filtro.</div>'}
-  ${past?`<p class="muted" style="font-size:12px;margin:10px 0 0">No se muestran ${past} ${past===1?'registro que ya terminó':'registros que ya terminaron'}.${isEditor?' Consúltalos en el historial de abajo.':''}</p>`:''}</div>
+  ${past?`<p class="muted" style="font-size:12px;margin:10px 0 0">No se muestran ${past} ${past===1?'registro que ya terminó':'registros que ya terminaron'}.${isEditor?' Consúltalos en el historial de abajo.':''}</p>`:''}</div>`:''}
   ${isEditor?vacHistoryPanel():''}`;
 }
 // Historial por integrante (solo administradores): todo lo registrado y solicitado, incluidas fechas pasadas
