@@ -345,6 +345,7 @@ table.mh .mrole{display:none}
 .xd-cov{margin-top:14px;font-size:12px;color:var(--muted);display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .xd-cv{border:1px solid var(--line);border-radius:10px;padding:8px 12px;line-height:1.7}
 .xd-cv .t{color:var(--ink);margin-bottom:2px}
+.xd-cv .g{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-top:4px}
 .xd-cv.miss{border-color:#f3b4b4;background:#fff7f7}
 .xm .cv-ok{background:#dcf3e3;color:#166534;border-radius:3px}
 .xd-cov b{color:var(--ink)}
@@ -1394,9 +1395,9 @@ function xmas(){
       if(v && v.status==='Aprobada' && !x.we && !x.hol) tot++;
       const ci = x.cv ? (S.holCover?.[x.s]||[]).indexOf(m.id) : -1, cov = ci>=0;
       const cls = cov ? 'cvr' : v ? (v.status==='Aprobada'?'aus':'pe') : (x.hol?'hol':x.we?'we':'');
-      const tip = `${esc(m.name)} · ${DAYS[dow(x.d)]} ${x.d.getDate()} ${MONTHS[x.d.getMonth()].slice(0,3)}${cov?` · ${COVER_SHIFTS[ci]}`:''}${v?` · ${esc(v.type)} (${v.status}) ${nice(v.start)} – ${nice(v.end)}${v.notes?' · '+esc(v.notes):''}`:x.hol?' · '+esc(x.hol.name||'Festivo'):''}`;
+      const tip = `${esc(m.name)} · ${DAYS[dow(x.d)]} ${x.d.getDate()} ${MONTHS[x.d.getMonth()].slice(0,3)}${cov?` · ${COVER_SHIFTS[ci%2]} (${COVER_GROUPS[ci>>1]})`:''}${v?` · ${esc(v.type)} (${v.status}) ${nice(v.start)} – ${nice(v.end)}${v.notes?' · '+esc(v.notes):''}`:x.hol?' · '+esc(x.hol.name||'Festivo'):''}`;
       const act = isEditor && (x.hol || (x.cv && !v)) ? `onclick="toggleHolCover('${x.s}','${m.id}')"` : isEditor ? (v && v.id ? `onclick="vacForm('${v.id}')"` : !v ? `onclick="vacForm(null,{memberId:'${m.id}',start:'${x.s}',end:'${x.s}'})"` : '') : '';
-      return `<td class="${W(x)}"><div class="c ${cls} ${act?'click':''}" title="${tip}" ${act}>${cov?`<b class="sh sh${ci}">${COVER_LETTER[ci]}</b>`:''}</div></td>`; }).join('');
+      return `<td class="${W(x)}"><div class="c ${cls} ${act?'click':''}" title="${tip}" ${act}>${cov?`<b class="sh sh${ci%2}">${COVER_LETTER[ci%2]}</b>`:''}</div></td>`; }).join('');
     return `<tr><td class="nm"><span class="dot" style="background:${mColor(m.id)}"></span>${esc(m.name)}${isEditor?` <span class="xm-x" title="Quitar del tablero" onclick="xmasHide('${m.id}',true)">✕</span>`:''}</td><td class="gp">${esc(m.group||'')}</td>${cells}<td class="tot">${tot||''}</td></tr>`;
   }).join('');
   // Totales por día
@@ -1408,7 +1409,7 @@ function xmas(){
   const gRows = grp ? '' : GROUPS.filter(g=>mem.some(m=>(m.group||'Colaboración')===g)).map(g=>line(esc(g), s=>cnt(s, m=>(m.group||'Colaboración')===g))).join('');
   const foot = `<tr class="sep"><td colspan="${days.length+3}"></td></tr>
     ${line('Ausentes', s=>cnt(s,()=>true), true, true)}${gRows}
-    <tr><td class="nm ft">Disponibles</td><td></td>${days.map(x=>`<td class="ft ${W(x)}" style="${bg(x)}">${x.cv?(()=>{ const k=covN(x.s); return `<span class="${k===2?'cv-ok':'lvl-b'}" title="En turno: ${k} de 2${k<2?' · falta asignar':''}" style="display:inline-block;min-width:22px;font-weight:700">${k}/2</span>`; })():x.hol?'':n - cnt(x.s,()=>true)}</td>`).join('')}<td></td></tr>`;
+    <tr><td class="nm ft">Disponibles</td><td></td>${days.map(x=>`<td class="ft ${W(x)}" style="${bg(x)}">${x.cv?(()=>{ const k=covN(x.s); return `<span class="${k===COVER_N?'cv-ok':'lvl-b'}" title="En turno: ${k} de ${COVER_N} (2 Colaboración + 2 MM)${k<COVER_N?' · falta asignar':''}" style="display:inline-block;min-width:22px;font-weight:700">${k}/${COVER_N}</span>`; })():x.hol?'':n - cnt(x.s,()=>true)}</td>`).join('')}<td></td></tr>`;
   // Resumen del periodo
   const wd = days.filter(x=>!x.we && !x.hol && !x.cv);
   const peak = wd.reduce((p,x)=>{ const k=cnt(x.s,()=>true); return k>p.k?{k,s:x.s}:p; }, {k:0,s:null});
@@ -1430,32 +1431,35 @@ function xmas(){
   </div>
   <div class="panel">
     ${days.some(x=>x.cv)?`<div class="xd-cov" style="margin:0 0 14px">${days.filter(x=>x.cv).map(x=>{ const c=S.holCover?.[x.s]||[];
-      const miss = 2 - covN(x.s);
+      const miss = COVER_N - covN(x.s);
       return `<div class="xd-cv ${miss?'miss':''}"><div class="t">${coverEmoji(x.s)} <b>${x.d.getDate()} ${MONTHS[x.d.getMonth()].slice(0,3).toLowerCase()}</b> · ${esc(coverLabel(x.s))}${isEditor?` <span class="lnk" onclick="holCoverForm('${x.s}')">${c.length?'cambiar':'asignar'}</span>`:''}</div>
-        ${COVER_SHIFTS.map((t,k)=>`<div><b class="xd-sh sh${k}">${COVER_LETTER[k]}</b> ${t} · ${c[k]&&member(c[k])?`<b>${esc(mName(c[k]))}</b>`:'<span style="color:var(--bad);font-weight:600">⚠ sin asignar</span>'}</div>`).join('')}${miss?`<div style="color:var(--bad);font-size:11px;margin-top:2px">Deben ser 2 personas en turno · falta${miss>1?'n':''} ${miss}</div>`:''}</div>`; }).join('')}</div>`:''}
+        ${COVER_GROUPS.map((g,gi)=>`<div class="g">${g}</div>${COVER_SHIFTS.map((t,k)=>{ const id=c[gi*2+k]; return `<div><b class="xd-sh sh${k}">${COVER_LETTER[k]}</b> ${t} · ${id&&member(id)?`<b>${esc(mName(id))}</b>`:'<span style="color:var(--bad);font-weight:600">⚠ sin asignar</span>'}</div>`; }).join('')}`).join('')}${miss?`<div style="color:var(--bad);font-size:11px;margin-top:2px">Deben ser 4 en turno (2 Colaboración + 2 MM) · falta${miss>1?'n':''} ${miss}</div>`:''}</div>`; }).join('')}</div>`:''}
     <div class="xm-wrap"><table class="xm">${head}${rows}${foot}</table></div>
     <div class="xm-leg" style="margin-top:14px"><span><i style="background:#f8caca"></i>Ausencia</span><span><i style="background:#9aa3b2;width:3px;border-radius:1px"></i>Fin de semana</span><span><i style="background:#cde7d3"></i>Festivo</span><span><i style="background:#fdeaa7"></i>Cubre turno (24, 25, 31 dic y 1 ene): <b class="xd-sh sh0">D</b> Día 8 a 2 · <b class="xd-sh sh1">T</b> Tarde 2 a 8</span>
       <span style="margin-left:auto">Días hábiles con <span class="lvl-w" style="padding:0 5px">${max}</span> ausentes = en el máximo · <span class="lvl-b" style="padding:0 5px">${max+1}+</span> = por encima${isEditor?' · Clic en una casilla para registrar o editar · clic en el 24, 25, 31 o 1 del encabezado para asignar turnos':''}</span></div>
     ${isEditor && hidden.length?`<div class="muted" style="font-size:12px;margin-top:10px">Fuera del tablero: ${hidden.filter(id=>member(id)).map(id=>`<span class="pill" style="margin-right:6px">${esc(mName(id))} <span class="lnk" title="Volver a mostrar" onclick="xmasHide('${id}',false)">↩</span></span>`).join('')}</div>`:''}
   </div>`;
 }
-/* Cobertura de días navideños: S.holCover = {'YYYY-MM-DD':[idTurno8a2, idTurno2a8]} */
+/* Cobertura de días navideños: S.holCover = {'YYYY-MM-DD':[colabD, colabT, mmD, mmT]} (D = día 8 a 2, T = tarde 2 a 8) */
 const COVER_SHIFTS = ['Turno 8 a 2','Turno 2 a 8'];
 const COVER_LETTER = ['D','T'];
-const covN = d => ((S.holCover||{})[d]||[]).filter(id=>id && member(id)).length; // personas en turno (deben ser 2) // D = día (8 a 2), T = tarde (2 a 8)
+const COVER_GROUPS = ['Colaboración','MM'];
+const COVER_N = 4;
+const coverGi = m => m && m.group==='MM' ? 1 : 0;
+const covN = d => ((S.holCover||{})[d]||[]).slice(0,COVER_N).filter(id=>id && member(id)).length; // deben ser 4
 function isCoverDay(s){ const md=s.slice(5); const h=holidayOn(s); return md==='12-24'||md==='12-31'||(h&&!h.off&&['12-25','01-01'].includes(md))||!!(h&&!h.off&&(S.holCover||{})[s]); }
 function coverLabel(s){ const md=s.slice(5); return md==='12-24'||md==='12-25' ? 'Navidad' : md==='12-31'||md==='01-01' ? 'Año Nuevo' : ((holidayOn(s)||{}).name||'Festivo'); }
 function coverEmoji(s){ const md=s.slice(5); return md==='12-24'||md==='12-25' ? '🎄' : md==='12-31'||md==='01-01' ? '🎆' : '🎉'; }
-function toggleHolCover(date, mid){ if(!isEditor) return; S.holCover = S.holCover||{}; const c = (S.holCover[date]||[]).slice(0,2);
+function toggleHolCover(date, mid){ if(!isEditor) return; S.holCover = S.holCover||{}; const c = [0,1,2,3].map(i=>(S.holCover[date]||[])[i]||'');
   const k = c.indexOf(mid);
-  if(k>=0) c[k]=''; else { const f = [0,1].find(i=>!c[i]); if(f===undefined) return toast('Los 2 turnos ya están asignados; quita a alguien primero'); c[f]=mid; }
-  if(c.some(Boolean)) S.holCover[date]=[c[0]||'',c[1]||'']; else delete S.holCover[date]; save(); render(); }
+  if(k>=0) c[k]=''; else { const gi = coverGi(member(mid)); const f = [gi*2, gi*2+1].find(i=>!c[i]); if(f===undefined) return toast(`Los 2 turnos de ${COVER_GROUPS[gi]} ya están asignados; quita a alguien primero`); c[f]=mid; }
+  if(c.some(Boolean)) S.holCover[date]=c; else delete S.holCover[date]; save(); render(); }
 function holCoverForm(date){ if(!isEditor) return; const c=(S.holCover||{})[date]||[];
-  const opts = sel => `<option value="">— Sin asignar —</option>`+S.members.filter(m=>!(S.settings.xmasHidden||[]).includes(m.id)).map(m=>`<option value="${m.id}" ${m.id===sel?'selected':''}>${esc(m.name)}${offOn(date).some(v=>v.memberId===m.id)?' (ausente)':''}</option>`).join('');
+  const opts = (sel, gi) => `<option value="">— Sin asignar —</option>`+S.members.filter(m=>m.id===sel || (!(S.settings.xmasHidden||[]).includes(m.id) && coverGi(m)===gi)).map(m=>`<option value="${m.id}" ${m.id===sel?'selected':''}>${esc(m.name)}${offOn(date).some(v=>v.memberId===m.id)?' (ausente)':''}</option>`).join('');
   openModal(`<h3>${coverEmoji(date)} Turnos del ${nice(date)}</h3><div class="muted" style="margin-bottom:10px">${esc(coverLabel(date))}</div>
-    <div class="form">${COVER_SHIFTS.map((t,k)=>`<label class="f">${t}<select id="hc${k}">${opts(c[k])}</select></label>`).join('')}</div>
+    ${COVER_GROUPS.map((g,gi)=>`<div style="font-weight:700;margin:6px 0 4px">${g}</div><div class="form">${COVER_SHIFTS.map((t,k)=>`<label class="f">${t}<select id="hc${gi*2+k}">${opts(c[gi*2+k], gi)}</select></label>`).join('')}</div>`).join('')}
     <div class="actions"><button class="btn sec" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveHolCover('${date}')">Guardar</button></div>`); }
-function saveHolCover(date){ const ids=[0,1].map(k=>document.getElementById('hc'+k).value); S.holCover=S.holCover||{};
+function saveHolCover(date){ const ids=[0,1,2,3].map(k=>document.getElementById('hc'+k).value); S.holCover=S.holCover||{};
   if(ids.some(Boolean)) S.holCover[date]=ids; else delete S.holCover[date]; save(); closeModal(); render(); toast('Turnos guardados'); }
 function xmasHide(id, hide){ if(!isEditor) return; const h=new Set(S.settings.xmasHidden||[]); hide?h.add(id):h.delete(id); S.settings.xmasHidden=[...h]; save(); render(); toast(hide?'Quitado del tablero':'De vuelta en el tablero'); }
 
