@@ -345,6 +345,8 @@ table.mh .mrole{display:none}
 .xd-cov{margin-top:14px;font-size:12px;color:var(--muted);display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .xd-cv{border:1px solid var(--line);border-radius:10px;padding:8px 12px;line-height:1.7}
 .xd-cv .t{color:var(--ink);margin-bottom:2px}
+.xd-cv.miss{border-color:#f3b4b4;background:#fff7f7}
+.xm .cv-ok{background:#dcf3e3;color:#166534;border-radius:3px}
 .xd-cov b{color:var(--ink)}
 </style>
 </head>
@@ -1401,14 +1403,14 @@ function xmas(){
   const max = S.settings.maxOff || 2, n = mem.length;
   const cnt = (s, f) => mem.filter(m=>f(m) && all.some(v=>v.memberId===m.id && v.status==='Aprobada' && inRange(s,v.start,v.end))).length;
   const bg = x => x.hol ? 'background:#cde7d3' : x.we ? 'background:#f6f7f9' : '';
-  const line = (label, fn, bold, lvl) => `<tr><td class="nm ft ${bold?'b':''}" style="${bold?'':'padding-left:12px'}">${label}</td><td></td>${days.map(x=>{ const k=x.hol?0:fn(x.s); const c = lvl && k && !x.we && !x.hol ? (k>max?'lvl-b':k===max?'lvl-w':'') : '';
+  const line = (label, fn, bold, lvl) => `<tr><td class="nm ft ${bold?'b':''}" style="${bold?'':'padding-left:12px'}">${label}</td><td></td>${days.map(x=>{ const k=(x.hol||x.cv)?0:fn(x.s); const c = lvl && k && !x.we && !x.hol ? (k>max?'lvl-b':k===max?'lvl-w':'') : '';
       return `<td class="ft ${W(x)} ${bold?'b':''}" style="${bg(x)}"><span class="${c}" style="display:inline-block;min-width:18px">${k||''}</span></td>`; }).join('')}<td></td></tr>`;
   const gRows = grp ? '' : GROUPS.filter(g=>mem.some(m=>(m.group||'Colaboración')===g)).map(g=>line(esc(g), s=>cnt(s, m=>(m.group||'Colaboración')===g))).join('');
   const foot = `<tr class="sep"><td colspan="${days.length+3}"></td></tr>
     ${line('Ausentes', s=>cnt(s,()=>true), true, true)}${gRows}
-    <tr><td class="nm ft">Disponibles</td><td></td>${days.map(x=>`<td class="ft ${W(x)}" style="${bg(x)}">${x.hol?'':n - cnt(x.s,()=>true)}</td>`).join('')}<td></td></tr>`;
+    <tr><td class="nm ft">Disponibles</td><td></td>${days.map(x=>`<td class="ft ${W(x)}" style="${bg(x)}">${x.cv?(()=>{ const k=covN(x.s); return `<span class="${k===2?'cv-ok':'lvl-b'}" title="En turno: ${k} de 2${k<2?' · falta asignar':''}" style="display:inline-block;min-width:22px;font-weight:700">${k}/2</span>`; })():x.hol?'':n - cnt(x.s,()=>true)}</td>`).join('')}<td></td></tr>`;
   // Resumen del periodo
-  const wd = days.filter(x=>!x.we && !x.hol);
+  const wd = days.filter(x=>!x.we && !x.hol && !x.cv);
   const peak = wd.reduce((p,x)=>{ const k=cnt(x.s,()=>true); return k>p.k?{k,s:x.s}:p; }, {k:0,s:null});
   const over = wd.filter(x=>cnt(x.s,()=>true)>max).length;
   return `
@@ -1428,8 +1430,9 @@ function xmas(){
   </div>
   <div class="panel">
     ${days.some(x=>x.cv)?`<div class="xd-cov" style="margin:0 0 14px">${days.filter(x=>x.cv).map(x=>{ const c=S.holCover?.[x.s]||[];
-      return `<div class="xd-cv"><div class="t">${coverEmoji(x.s)} <b>${x.d.getDate()} ${MONTHS[x.d.getMonth()].slice(0,3).toLowerCase()}</b> · ${esc(coverLabel(x.s))}${isEditor?` <span class="lnk" onclick="holCoverForm('${x.s}')">${c.length?'cambiar':'asignar'}</span>`:''}</div>
-        ${COVER_SHIFTS.map((t,k)=>`<div><b class="xd-sh sh${k}">${COVER_LETTER[k]}</b> ${t} · ${c[k]&&member(c[k])?`<b>${esc(mName(c[k]))}</b>`:'<i>sin asignar</i>'}</div>`).join('')}</div>`; }).join('')}</div>`:''}
+      const miss = 2 - covN(x.s);
+      return `<div class="xd-cv ${miss?'miss':''}"><div class="t">${coverEmoji(x.s)} <b>${x.d.getDate()} ${MONTHS[x.d.getMonth()].slice(0,3).toLowerCase()}</b> · ${esc(coverLabel(x.s))}${isEditor?` <span class="lnk" onclick="holCoverForm('${x.s}')">${c.length?'cambiar':'asignar'}</span>`:''}</div>
+        ${COVER_SHIFTS.map((t,k)=>`<div><b class="xd-sh sh${k}">${COVER_LETTER[k]}</b> ${t} · ${c[k]&&member(c[k])?`<b>${esc(mName(c[k]))}</b>`:'<span style="color:var(--bad);font-weight:600">⚠ sin asignar</span>'}</div>`).join('')}${miss?`<div style="color:var(--bad);font-size:11px;margin-top:2px">Deben ser 2 personas en turno · falta${miss>1?'n':''} ${miss}</div>`:''}</div>`; }).join('')}</div>`:''}
     <div class="xm-wrap"><table class="xm">${head}${rows}${foot}</table></div>
     <div class="xm-leg" style="margin-top:14px"><span><i style="background:#f8caca"></i>Ausencia</span><span><i style="background:#9aa3b2;width:3px;border-radius:1px"></i>Fin de semana</span><span><i style="background:#cde7d3"></i>Festivo</span><span><i style="background:#fdeaa7"></i>Cubre turno (24, 25, 31 dic y 1 ene): <b class="xd-sh sh0">D</b> Día 8 a 2 · <b class="xd-sh sh1">T</b> Tarde 2 a 8</span>
       <span style="margin-left:auto">Días hábiles con <span class="lvl-w" style="padding:0 5px">${max}</span> ausentes = en el máximo · <span class="lvl-b" style="padding:0 5px">${max+1}+</span> = por encima${isEditor?' · Clic en una casilla para registrar o editar · clic en el 24, 25, 31 o 1 del encabezado para asignar turnos':''}</span></div>
@@ -1438,7 +1441,8 @@ function xmas(){
 }
 /* Cobertura de días navideños: S.holCover = {'YYYY-MM-DD':[idTurno8a2, idTurno2a8]} */
 const COVER_SHIFTS = ['Turno 8 a 2','Turno 2 a 8'];
-const COVER_LETTER = ['D','T']; // D = día (8 a 2), T = tarde (2 a 8)
+const COVER_LETTER = ['D','T'];
+const covN = d => ((S.holCover||{})[d]||[]).filter(id=>id && member(id)).length; // personas en turno (deben ser 2) // D = día (8 a 2), T = tarde (2 a 8)
 function isCoverDay(s){ const md=s.slice(5); const h=holidayOn(s); return md==='12-24'||md==='12-31'||(h&&!h.off&&['12-25','01-01'].includes(md))||!!(h&&!h.off&&(S.holCover||{})[s]); }
 function coverLabel(s){ const md=s.slice(5); return md==='12-24'||md==='12-25' ? 'Navidad' : md==='12-31'||md==='01-01' ? 'Año Nuevo' : ((holidayOn(s)||{}).name||'Festivo'); }
 function coverEmoji(s){ const md=s.slice(5); return md==='12-24'||md==='12-25' ? '🎄' : md==='12-31'||md==='01-01' ? '🎆' : '🎉'; }
