@@ -1424,11 +1424,6 @@ function xmas(){
     ${isEditor?`<button class="btn" onclick="vacForm(null,{start:'${a}',end:'${a}'})">+ Nueva ausencia</button>`:''}
   </div></div>
   ${needTeam()}
-  <div class="grid4" style="grid-template-columns:repeat(3,1fr)">
-    <div class="kpi"><div class="n">${peak.k}</div><div class="l">Máximo de ausentes en un día hábil</div>${peak.s?`<div class="muted" style="font-size:12px;margin-top:4px">${DAYS[dow(pd(peak.s))]} ${nice(peak.s)}</div>`:''}</div>
-    <div class="kpi"><div class="n" style="${over?'color:var(--bad)':''}">${over}</div><div class="l">Días hábiles por encima del máximo (${max})</div></div>
-    <div class="kpi"><div class="n">${mem.filter(m=>!all.some(v=>v.memberId===m.id && v.status==='Aprobada')).length}</div><div class="l">Integrantes sin vacaciones en el periodo</div></div>
-  </div>
   <div class="panel">
     ${days.some(x=>x.cv)?`<div class="xd-cov" style="margin:0 0 14px">${days.filter(x=>x.cv).map(x=>{ const c=S.holCover?.[x.s]||[];
       const miss = COVER_N - covN(x.s);
