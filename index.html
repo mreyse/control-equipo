@@ -1373,7 +1373,10 @@ function xmas(){
   const W = x => x.wk ? 'wk' : '';
   const grp = ui.xmGroup || '';
   const hidden = S.settings.xmasHidden || [];
-  const mem = GROUPS.flatMap(g=>S.members.filter(m=>(m.group||'Colaboración')===g)).filter(m=>(!grp || (m.group||'Colaboración')===grp) && !hidden.includes(m.id));
+  const who = ui.xmMember || '', q = (ui.xmQ||'').trim();
+  const norm = t => (t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const pool = GROUPS.flatMap(g=>S.members.filter(m=>(m.group||'Colaboración')===g)).filter(m=>(!grp || (m.group||'Colaboración')===grp) && !hidden.includes(m.id));
+  const mem = pool.filter(m=>(!who || m.id===who) && (!q || norm(m.name).includes(norm(q))));
   const ids = new Set(mem.map(m=>m.id));
   // Solo ausencias aprobadas (sin «Horas extras a cambiar»); las pendientes no se muestran
   const vacs = S.vacations.filter(v=>!isHX(v) && v.status==='Aprobada' && ids.has(v.memberId) && v.end>=a && v.start<=b);
@@ -1411,7 +1414,10 @@ function xmas(){
   return `
   <div class="head"><h2>🎄 Vacaciones decembrinas</h2><div class="toolbar">
     <select onchange="ui.xmY=+this.value;render()">${[Y-1,Y,Y+1].map(y=>`<option value="${y}" ${y===Y?'selected':''}>Dic ${y} – Ene ${y+1}</option>`).join('')}</select>
-    <select onchange="ui.xmGroup=this.value;render()"><option value="">Todo el equipo</option>${GROUPS.map(g=>`<option ${g===grp?'selected':''}>${g}</option>`).join('')}</select>
+    <input id="xmQ" type="search" placeholder="🔍 Buscar integrante…" value="${esc(q)}" style="width:190px" oninput="ui.xmQ=this.value;ui.xmMember='';render();const e=document.getElementById('xmQ');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length);}">
+    <select onchange="ui.xmGroup=this.value;ui.xmMember='';render()"><option value="">Todo el equipo</option>${GROUPS.map(g=>`<option ${g===grp?'selected':''}>${g}</option>`).join('')}</select>
+    <select onchange="ui.xmMember=this.value;ui.xmQ='';render()"><option value="">Todos los integrantes</option>${pool.map(m=>`<option value="${m.id}" ${m.id===who?'selected':''}>${esc(m.name)}</option>`).join('')}</select>
+    ${who||q?`<button class="btn sec" onclick="ui.xmMember='';ui.xmQ='';render()">Limpiar</button>`:''}
     ${isEditor?`<button class="btn" onclick="vacForm(null,{start:'${a}',end:'${a}'})">+ Nueva ausencia</button>`:''}
   </div></div>
   ${needTeam()}
