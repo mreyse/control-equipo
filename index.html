@@ -104,6 +104,27 @@ table.xl td.tday{box-shadow:inset 0 0 0 2px var(--accent)}
 .modal-bg.show{display:flex}
 .modal{background:#fff;border-radius:12px;width:min(560px,94vw);max-height:90vh;overflow:auto;padding:20px}
 .modal h3{margin:0 0 14px}
+/* Simulador de intercambio (botón flotante + ventana) */
+.simfab{position:fixed;right:22px;bottom:22px;z-index:45;border:0;border-radius:999px;background:#2563eb;color:#fff;font:600 14px inherit;padding:12px 18px;box-shadow:0 6px 18px rgba(37,99,235,.35);cursor:pointer;display:none;align-items:center;gap:8px}
+.simfab:hover{background:#1d4ed8}
+body.simon .simfab{display:inline-flex}
+.modal.wide{width:min(860px,96vw)}
+.simtabs{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.simtabs button{border:0;background:#fff;padding:7px 16px;cursor:pointer;font:inherit;color:var(--muted)}
+.simtabs button.on{background:#2563eb;color:#fff}
+.simt{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.simt th{font-size:11px;color:var(--muted);font-weight:600;padding:6px 4px;text-align:center}
+.simt th:first-child,.simt td:first-child{text-align:left}
+.simt td{padding:5px 4px;text-align:center;border-top:1px solid var(--line);vertical-align:middle}
+.simt .who{font-weight:600;white-space:nowrap}
+.simt .sub{font-size:10.5px;color:var(--muted);font-weight:400}
+.simc{display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2}
+.simc .old{color:var(--muted);text-decoration:line-through;font-size:11px}
+.simc.chg .new{font-weight:700;color:#1d4ed8}
+.simc.chg{background:#eff6ff;border-radius:6px;padding:3px 2px}
+.simt .tot{font-weight:700;white-space:nowrap}
+.simwarn{font-size:11px;color:#b45309}
+@media(max-width:700px){.simfab{bottom:70px;right:12px;padding:11px 14px}.simfab .t{display:none}.simt{font-size:11px}}
 .modal .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .toast{position:fixed;bottom:20px;right:20px;background:var(--side);color:#fff;padding:10px 16px;border-radius:8px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
 .toast.show{opacity:1}
@@ -386,6 +407,7 @@ table.mh .mrole{display:none}
   <a href="#" onclick="resetPass();return false" style="font-size:12px;color:var(--accent)">¿Olvidaste tu contraseña?</a>
 </form></div>
 <div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+<button class="simfab" id="simFab" onclick="simOpen()" title="Simula cómo quedaría tu día o semana si intercambias turno con alguien">🔀 <span class="t">Simular intercambio</span></button>
 <div class="toast" id="toast"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -552,7 +574,7 @@ function gdConflicts(g){
 
 /* ================== UI helpers ================== */
 function toast(t){ const el = document.getElementById('toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2600); }
-function openModal(html){ document.getElementById('modal').innerHTML = html; document.getElementById('modalBg').classList.add('show'); }
+function openModal(html, wide){ const md=document.getElementById('modal'); md.classList.toggle('wide', !!wide); md.innerHTML = html; document.getElementById('modalBg').classList.add('show'); }
 function closeModal(){ document.getElementById('modalBg').classList.remove('show'); document.getElementById('modal').style.width=''; }
 document.getElementById('modalBg').addEventListener('click', e=>{ if(e.target.id==='modalBg') closeModal(); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
@@ -747,6 +769,83 @@ function sendSwap(){
   const r={kind:'swap', uid:fbUser.uid, email:(fbUser.email||'').toLowerCase(), memberId:d.me, targetMemberId:d.T, targetEmail:t.email.trim().toLowerCase(), myDate:d.A, targetDate:d.B, myShiftA:d.myA, targetShiftA:d.tA, myShiftB:d.myB, targetShiftB:d.tB, notes:val('swN').trim(), status:'Esperando compañero', createdAt:todayS()};
   firebase.database().ref('requests').push(r).then(()=>{ closeModal(); toast('Solicitud enviada a '+t.name.split(' ')[0]); }).catch(e=>toast('No se pudo enviar: '+e.message));
 }
+/* ================== Simulador de intercambio de turno (ventana flotante) ==================
+   Solo simula: no guarda nada. Desde ahí el usuario puede enviar la solicitud de intercambio (kind:'swap'). */
+const simCanUse = () => !!fbUser && !!lastRemote && (isEditor || (myMember() && S.rotation.order.includes(myMember().id)));
+function simFabSync(){ document.body.classList.toggle('simon', simCanUse()); }
+let SIM = null;
+function simOpen(){
+  if(!simCanUse()) return toast('El simulador es para quienes están en la rotación de turnos');
+  const me = myMember(); const rot = S.rotation.order.filter(id=>member(id));
+  const who = me && rot.includes(me.id) ? me.id : rot[0];
+  SIM = {mode:'week', who, mate: rot.find(id=>id!==who)||'', a: todayS(), b: todayS(), days:[0,1,2,3,4,5]};
+  simDraw();
+}
+function simDays(){ const mon=pd(mondayOf(SIM.a)); return [0,1,2,3,4,5].map(i=>{ const d=new Date(mon); d.setDate(d.getDate()+i); return fd(d); }); }
+function simCell(mid, s){ const away = absentOn(mid,s); const sh = away ? 'Ausente' : shiftOf(mid,s); return {sh, h: away?0:shiftHours(sh), away}; }
+function simLbl(c){ const hh=S.rotation.hours[c.sh]; return `<span class="new">${c.sh==='Descanso'?'—':shPill(c.sh)}</span>${hh?`<span class="sub">${hh.start}–${hh.end}</span>`:''}`; }
+function simDraw(){
+  const rot = S.rotation.order.filter(id=>member(id)), me=myMember();
+  const canPick = isEditor && !ui.asMember;            // los administradores pueden simular a cualquiera
+  if(!rot.includes(SIM.who)) SIM.who = rot[0];
+  if(SIM.mate===SIM.who || !rot.includes(SIM.mate)) SIM.mate = rot.find(id=>id!==SIM.who)||'';
+  const opt = (sel, skip) => rot.filter(id=>id!==skip).map(id=>`<option value="${id}" ${id===sel?'selected':''}>${esc(mName(id))}</option>`).join('');
+  const W = SIM.who, M = SIM.mate, wn = mName(W).split(' ')[0], mn = mName(M).split(' ')[0];
+  let body = '', changes = [];
+  if(SIM.mode==='week'){
+    const days = simDays();
+    let hb=[0,0], ha=[0,0];
+    const rowsBefore = [W,M].map(id=>days.map(s=>simCell(id,s)));
+    const cols = days.map((s,i)=>{ const x=rowsBefore[0][i], y=rowsBefore[1][i], on=SIM.days.includes(i);
+      const swap = on && x.sh!==y.sh && !x.away && !y.away && !holidayOn(s);
+      if(swap) changes.push({A:s,B:s,myA:x.sh,tA:y.sh,myB:x.sh,tB:y.sh});
+      hb[0]+=x.h; hb[1]+=y.h; ha[0]+= swap?y.h:x.h; ha[1]+= swap?x.h:y.h;
+      return {s,i,x,y,on,swap,why: on&&!swap ? (x.away||y.away?'Alguien está ausente':holidayOn(s)?'Festivo':'Sin cambio') : ''}; });
+    const cell = (before, after, chg) => `<div class="simc ${chg?'chg':''}">${chg?`<span class="old">${esc(before.sh)}</span>`:''}${simLbl(after)}</div>`;
+    body = `<table class="simt"><tr><th></th>${cols.map(c=>`<th><label style="cursor:pointer"><input type="checkbox" ${c.on?'checked':''} onchange="simTog(${c.i},this.checked)"> ${DAYS[c.i]} ${pd(c.s).getDate()}</label></th>`).join('')}<th>Hrs</th></tr>
+      <tr><td class="who">${esc(wn)}<div class="sub">${SIM.who===me?.id?'tú':''}</div></td>${cols.map(c=>`<td>${cell(c.x, c.swap?c.y:c.x, c.swap)}</td>`).join('')}<td class="tot">${hb[0]===ha[0]?hb[0]:`${hb[0]} → ${ha[0]}`}</td></tr>
+      <tr><td class="who">${esc(mn)}</td>${cols.map(c=>`<td>${cell(c.y, c.swap?c.x:c.y, c.swap)}</td>`).join('')}<td class="tot">${hb[1]===ha[1]?hb[1]:`${hb[1]} → ${ha[1]}`}</td></tr>
+      <tr><td></td>${cols.map(c=>`<td class="simwarn">${c.why}</td>`).join('')}<td></td></tr></table>
+      <div class="muted" style="font-size:12px;margin-top:6px">Marca los días que quieres intercambiar. Los días en azul son los que cambian; tachado, cómo estaba.</div>`;
+  } else {
+    const xa=simCell(W,SIM.a), ya=simCell(M,SIM.a), xb=simCell(W,SIM.b), yb=simCell(M,SIM.b), same=SIM.a===SIM.b;
+    const ok = !xa.away && !ya.away && !xb.away && !yb.away && (xa.sh!==ya.sh || (!same && xb.sh!==yb.sh));
+    if(ok) changes.push({A:SIM.a,B:SIM.b,myA:xa.sh,tA:ya.sh,myB:xb.sh,tB:yb.sh});
+    const line = (s, x, y) => `<tr><td class="who">${DAYS[dow(pd(s))]} ${nice(s)}</td>
+      <td><div class="simc ${ok&&x.sh!==y.sh?'chg':''}">${ok&&x.sh!==y.sh?`<span class="old">${esc(x.sh)}</span>`:''}${simLbl(ok?y:x)}</div></td>
+      <td><div class="simc ${ok&&x.sh!==y.sh?'chg':''}">${ok&&x.sh!==y.sh?`<span class="old">${esc(y.sh)}</span>`:''}${simLbl(ok?x:y)}</div></td></tr>`;
+    body = `<table class="simt"><tr><th>Día</th><th>${esc(wn)}</th><th>${esc(mn)}</th></tr>${line(SIM.a,xa,ya)}${same?'':line(SIM.b,xb,yb)}</table>
+      ${!ok?`<div class="alert warn" style="margin-top:8px">${[xa,ya,xb,yb].some(c=>c.away)?'Alguien está ausente ese día; no se puede intercambiar.':'Los dos tienen el mismo turno; no hay nada que intercambiar.'}</div>`:''}
+      <div class="muted" style="font-size:12px;margin-top:6px">${same?'Intercambian su turno ese mismo día.':`${esc(wn)} toma el turno de ${esc(mn)} el ${nice(SIM.a)} y ${esc(mn)} toma el de ${esc(wn)} el ${nice(SIM.b)}.`}</div>`;
+  }
+  SIM.changes = changes;
+  const canSend = !ui.asMember && me && me.id===W && changes.length && member(M)?.email;
+  openModal(`<h3>🔀 Simulador de intercambio</h3>
+    <p class="muted" style="margin-top:0">Prueba cómo quedaría ${canPick?'un día o una semana':'tu día o tu semana'} si cambias turno con alguien. <b>No se guarda nada</b> hasta que envíes la solicitud.</p>
+    <div class="simtabs"><button class="${SIM.mode==='week'?'on':''}" onclick="SIM.mode='week';simDraw()">Semana</button><button class="${SIM.mode==='day'?'on':''}" onclick="SIM.mode='day';simDraw()">Día</button></div>
+    <div class="form">
+      ${canPick?`<label class="f">Integrante<select onchange="SIM.who=this.value;simDraw()">${opt(W)}</select></label>`:''}
+      <label class="f">Intercambiar con<select onchange="SIM.mate=this.value;simDraw()">${opt(M, W)}</select></label>
+      ${SIM.mode==='week'
+        ? `<label class="f">Semana<input type="date" value="${SIM.a}" onchange="if(this.value){SIM.a=this.value;simDraw()}"></label>
+           <div class="f" style="align-self:end;display:flex;gap:6px"><button class="btn sec sm" onclick="simWk(-7)">◀ Anterior</button><button class="btn sec sm" onclick="simWk(7)">Siguiente ▶</button></div>`
+        : `<label class="f">${canPick?'Día':'Mi día'}<input type="date" value="${SIM.a}" onchange="if(this.value){SIM.a=this.value;simDraw()}"></label>
+           <label class="f">Día de ${esc(mn)}<input type="date" value="${SIM.b}" onchange="if(this.value){SIM.b=this.value;simDraw()}"></label>`}
+    </div>
+    ${SIM.mode==='week'?`<div style="font-weight:600;margin-top:12px">Semana del ${nice(simDays()[0])} al ${nice(simDays()[5])}</div>`:''}
+    ${body}
+    <div class="actions"><button class="btn sec" onclick="closeModal()">Cerrar</button>${canSend?`<button class="btn" onclick="simSend()">Enviar solicitud${changes.length>1?`es (${changes.length})`:''} a ${esc(mn)}</button>`:''}</div>
+    ${!canSend && changes.length && me && me.id===W && !ui.asMember && !member(M)?.email ? `<div class="muted" style="font-size:12px;text-align:right">${esc(mn)} no tiene acceso vinculado; no se le puede enviar la solicitud.</div>`:''}`, true);
+}
+function simTog(i, on){ const d=new Set(SIM.days); on?d.add(i):d.delete(i); SIM.days=[...d]; simDraw(); }
+function simWk(n){ const d=pd(SIM.a); d.setDate(d.getDate()+n); SIM.a=fd(d); simDraw(); }
+function simSend(){
+  const me=myMember(), t=member(SIM.mate); if(!me || !t || !t.email || !SIM.changes.length) return;
+  const base = {kind:'swap', uid:fbUser.uid, email:(fbUser.email||'').toLowerCase(), memberId:me.id, targetMemberId:t.id, targetEmail:t.email.trim().toLowerCase(), notes:'Desde el simulador', status:'Esperando compañero', createdAt:todayS()};
+  Promise.all(SIM.changes.map(c=>firebase.database().ref('requests').push({...base, myDate:c.A, targetDate:c.B, myShiftA:c.myA, targetShiftA:c.tA, myShiftB:c.myB, targetShiftB:c.tB})))
+    .then(()=>{ closeModal(); toast(`Solicitud${SIM.changes.length>1?'es':''} enviada${SIM.changes.length>1?'s':''} a ${t.name.split(' ')[0]}`); })
+    .catch(e=>toast('No se pudo enviar: '+e.message));
+}
 /* ---- Intercambio de guardias ---- */
 function myFutureGuards(mid){ const t=todayS(); return S.oncall.filter(g=>g.memberId===mid && g.end>=t).sort((a,b)=>a.start.localeCompare(b.start)); }
 const gLabel = g => `${nice(g.start)} – ${nice(g.end)}`;
@@ -828,7 +927,7 @@ function reqAct(id, action){
 function renderBadge(){ const n = S.vacations.filter(v=>v.status==='Pendiente').length + (isEditor ? reqList().filter(reqNeedsAdmin).length : reqList().filter(reqIncoming).length); const b=document.getElementById('pendBadge'); b.textContent=n; b.classList.toggle('hidden', !n); }
 function isMobile(){ return window.matchMedia('(max-width:700px)').matches; }
 window.matchMedia('(max-width:700px)').addEventListener('change', ()=>render());
-function render(){ const f = {dashboard,calendar,vacations,xmas,oncall,overtime,schedules,team,settings,userview,delegates}[ui.view] || dashboard; document.getElementById('main').innerHTML = asBanner() + f(); renderBadge();
+function render(){ const f = {dashboard,calendar,vacations,xmas,oncall,overtime,schedules,team,settings,userview,delegates}[ui.view] || dashboard; document.getElementById('main').innerHTML = asBanner() + f(); renderBadge(); simFabSync();
   if(dbRef && !isEditor) document.querySelectorAll('#main [onchange*="S."],#main [oninput*="S."]').forEach(el=>{ el.disabled=true; el.removeAttribute('onchange'); el.removeAttribute('oninput'); });
 }
 
