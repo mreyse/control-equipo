@@ -123,7 +123,7 @@ body.locked .app{filter:blur(6px);pointer-events:none}
 .userbox #whoami{color:var(--side-ink);word-break:break-all}
 .userbox button{margin-top:6px;background:none;border:1px solid #3a4766;color:var(--side-ink);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:12px}
 body.ro .edit-only,
-body.ro button[onclick*="Form("],body.ro button[onclick*="setStatus"],body.ro button[onclick*="loadDemo"],body.ro button[onclick*="resetAll"],body.ro button[onclick*="importFile"]{display:none!important}
+body.ro button[onclick*="Form("]:not(.ro-ok),body.ro button[onclick*="setStatus"],body.ro button[onclick*="loadDemo"],body.ro button[onclick*="resetAll"],body.ro button[onclick*="importFile"]{display:none!important}
 body.ro td[onclick*="cellEdit"],body.ro .chip[onclick]{pointer-events:none;cursor:default}
 body.ro input[onchange*="S.settings"]{pointer-events:none;opacity:.6}
 @media(min-width:701px){.mrole{display:none}}
@@ -1017,7 +1017,7 @@ function overtime(){
       ${admin?`<select onchange="ui.otMember=this.value;render()"><option value="">Todo el equipo</option>${S.members.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(m=>`<option value="${m.id}" ${ui.otMember===m.id?'selected':''}>${esc(m.name)}</option>`).join('')}</select>`:''}
       <select onchange="ui.otShow=this.value;render()"><option value="">Todas</option><option value="disp" ${ui.otShow==='disp'?'selected':''}>Con horas disponibles</option></select>
       ${admin?`<button class="btn sec" onclick="otCSV()">⬇ CSV</button>`:''}
-      ${canWrite?`<button class="btn" onclick="otForm()">+ Registrar horas</button>`:''}
+      ${canWrite?`<button class="btn ro-ok" onclick="otForm()">+ Registrar horas</button>`:''}
     </div></div>
     <div class="grid4" style="grid-template-columns:repeat(3,1fr)">
       <div class="kpi"><div class="n">${fmtOT(tot)} h</div><div class="l">Registradas</div></div>
@@ -1030,7 +1030,7 @@ function overtime(){
         return `<tr>${admin&&!ui.otMember?`<td>${who(o)}</td>`:''}<td>${esc(o.report||'—')}</td><td>${nice(o.date)}</td><td class="muted">${esc(o.start)}–${esc(o.end)}</td><td><b>${fmtOT(otH(o))} h</b>${otCalc(o.start,o.end).night?`<br><span class="muted" style="font-size:11px" title="Entre 00:00 y 06:00 vale triple">🌙 ${fmtOT(otCalc(o.start,o.end).night)} h × 3</span>`:''}</td><td>${otStatus(o)}</td>
         <td class="muted" style="font-size:12px">${(o.uses||[]).map(u=>`${fmtOT(+u.hours)} h · ${nice(u.date)}`).join('<br>')||'—'}</td>
         <td class="muted" style="font-size:12px;max-width:240px">${esc(o.notes||'')}</td>
-        <td style="text-align:right;white-space:nowrap">${can?`${otLeft(o)>0?`<button class="btn sec sm" onclick="otUseForm('${o.id}')" title="Registrar que cambiaste estas horas">🔁 Cambiar</button> `:''}<button class="btn sec sm" onclick="otForm('${o.id}')">Editar</button> <button class="btn sec sm" onclick="otDel('${o.id}')" title="Eliminar">🗑</button>`:''}</td></tr>`; }).join('')}</table>`
+        <td style="text-align:right;white-space:nowrap">${can?`${otLeft(o)>0?`<button class="btn sec sm ro-ok" onclick="otUseForm('${o.id}')" title="Registrar que cambiaste estas horas">🔁 Cambiar</button> `:''}<button class="btn sec sm ro-ok" onclick="otForm('${o.id}')">Editar</button> <button class="btn sec sm" onclick="otDel('${o.id}')" title="Eliminar">🗑</button>`:''}</td></tr>`; }).join('')}</table>`
       :`<div class="empty">${canWrite?'Aún no hay horas extras registradas. Usa <b>+ Registrar horas</b> para agregar las primeras.':'Sin horas extras registradas.'}</div>`}</div>
     <p class="muted" style="font-size:12px">Las horas se calculan solas con la hora de inicio y fin (si terminas después de medianoche, se toma el día siguiente). Lo trabajado entre 00:00 y 06:00 cuenta triple. Cuando uses horas, da clic en <b>🔁 Cambiar</b> e indica cuántas y en qué fecha.</p>`;
 }
